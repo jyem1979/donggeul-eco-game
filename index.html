@@ -58,6 +58,14 @@ img{max-width:100%;display:block}
 .brand-txt{font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink-soft)}
 .brand-txt b{color:var(--ink);font-weight:900}
 .top-actions{display:flex;gap:8px;align-items:center}
+.home-btn{
+  display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 11px;border-radius:999px;
+  background:var(--paper);border:2px solid var(--line);box-shadow:var(--shadow-sm);
+  font-size:11.5px;font-weight:900;color:#6E5A47;white-space:nowrap;
+  transition:transform .14s ease, background .14s ease;
+}
+.home-btn span{font-size:13px;line-height:1}
+.home-btn:active{transform:scale(.94);background:#FFF1DC}
 .icon-btn{
   width:42px;height:42px;border-radius:50%;background:var(--paper);border:2px solid var(--line);
   box-shadow:var(--shadow-sm);font-size:18px;display:grid;place-items:center;position:relative;
@@ -212,6 +220,10 @@ img{max-width:100%;display:block}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-2deg)}45%{transform:translateX(7px) rotate(2deg)}70%{transform:translateX(-4px)}}
 .item-emoji{font-size:44px;line-height:1.1;filter:drop-shadow(0 4px 5px rgba(120,90,50,.18))}
 .item-name{font-size:13px;font-weight:900;color:#5B4A3C;white-space:nowrap}
+.item-clue{
+  font-size:9.5px;font-weight:800;color:#8A6A45;background:#FFF3D8;border-radius:999px;
+  padding:2px 8px;margin-top:2px;max-width:168px;text-align:center;line-height:1.35;white-space:normal;
+}
 .combo{
   position:absolute;right:11px;top:44px;z-index:2;background:linear-gradient(135deg,#FFD9A0,#FFB1A0);
   color:#6B3C22;font-size:11.5px;font-weight:900;padding:5px 10px;border-radius:999px;
@@ -233,8 +245,8 @@ img{max-width:100%;display:block}
 
 /* 게임 1 — 쓰레기통 */
 .bin-wrap{margin-top:11px;display:flex;flex-direction:column;gap:9px}
-.bin-row{display:grid;gap:7px;grid-template-columns:repeat(var(--n,4),1fr)}
-.bin{
+.bin-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.bin{flex:1 1 calc(25% - 7px);max-width:calc(25% - 7px);
   display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 3px 8px;border-radius:18px;
   border:2.5px solid rgba(255,255,255,.95);background:var(--bin-bg);box-shadow:var(--shadow-sm);
   transition:transform .12s ease, box-shadow .15s ease;position:relative;overflow:hidden;
@@ -255,6 +267,9 @@ img{max-width:100%;display:block}
 .hint-btn:active{transform:scale(.96)}
 .hint-btn b{background:var(--lemon);border-radius:999px;padding:0 7px;font-size:11.5px;color:#6B5120}
 .hint-btn:disabled{opacity:.45}
+.hint-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.guide-btn{background:linear-gradient(135deg,#EAF7F0,#F4FBEC);border-color:#CDEBDD;color:#2F6B52}
+.guide-btn b{background:#CBEEDC;color:#2A6249}
 .stage-tip{margin:1px auto 0;text-align:center;font-size:11.5px;line-height:1.55;color:#9A8570;max-width:420px;padding:0 12px}
 
 /* 게임 2 */
@@ -351,6 +366,7 @@ img{max-width:100%;display:block}
 @media(min-width:640px){.modal-card{border-radius:28px;padding-bottom:22px}}
 @keyframes sheetUp{from{transform:translateY(28px);opacity:.6}to{transform:none;opacity:1}}
 .m-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.modal-card>.m-head{position:sticky;top:0;z-index:6;background:var(--paper);padding:2px 0 8px;margin-bottom:4px}
 .m-head h2{font-family:'Jua','Pretendard','Noto Sans CJK KR','Noto Color Emoji',sans-serif;font-weight:400;font-size:22px;margin:0;line-height:1.2}
 .m-close{width:34px;height:34px;border-radius:50%;background:#F7EBD9;font-size:17px;display:grid;place-items:center;flex-shrink:0;color:#7C6650;font-weight:900}
 .m-sub{margin:-4px 0 12px;font-size:12.5px;color:#8A7560;line-height:1.55}
@@ -456,6 +472,269 @@ img{max-width:100%;display:block}
   .item-emoji{font-size:54px}
 }
 
+/* 게임 2 — 상태줄 · 모둠 · 타이머 */
+.g2-status{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 9px}
+.g2-roundtag{
+  font-size:10px;font-weight:900;letter-spacing:.04em;background:#E7F5EA;color:#3D7C62;
+  border-radius:999px;padding:4px 9px;border:1.5px solid #fff;
+}
+.g2-status .q-num{margin-left:auto}
+.combo2{
+  font-size:11px;font-weight:900;color:#7A3E14;background:linear-gradient(135deg,#FFD9A0,#FFB1A0);
+  border-radius:999px;padding:4px 9px;animation:comboPop .35s cubic-bezier(.2,1.4,.4,1);
+}
+.team-board{display:flex;gap:6px;overflow-x:auto;padding:0 0 9px;scrollbar-width:none}
+.team-board::-webkit-scrollbar{display:none}
+.team-chip{
+  flex-shrink:0;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;
+  background:#FFF7EA;border:2px solid #F2E0C6;font-size:11px;font-weight:900;color:#7A6551;
+}
+.team-chip span{font-size:10.5px;font-weight:800;color:#9A8570}
+.team-chip i{font-style:normal;font-size:10px;color:#F4829A;letter-spacing:-1px}
+.team-chip.now{background:linear-gradient(135deg,#FFE7DA,#FFF3D6);border-color:#FFC49F;color:#8A4A22;box-shadow:0 4px 10px rgba(220,140,90,.18)}
+.team-chip.out{opacity:.42;filter:grayscale(1)}
+.timer-bar{
+  height:11px;border-radius:999px;background:rgba(255,255,255,.75);border:2px solid #fff;
+  box-shadow:inset 0 1px 3px rgba(120,90,60,.16);overflow:hidden;margin:0 0 10px;
+}
+.timer-bar i{display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#9BDCC6,#F5D477);transition:width .1s linear}
+.timer-bar i.warn{background:linear-gradient(90deg,#FFB07E,#FF8A7A)}
+
+/* 게임 2 — OX */
+.ox-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ox-btn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:16px 8px;border-radius:22px;
+  border:3px solid #fff;box-shadow:var(--shadow-sm);transition:transform .12s ease;
+}
+.ox-btn span{font-size:38px;line-height:1}
+.ox-btn b{font-size:13px;font-weight:900}
+.ox-o{background:linear-gradient(150deg,#E6F8EC,#F8FCE9);color:#3D7C5C}
+.ox-x{background:linear-gradient(150deg,#FFE9E2,#FFF3EC);color:#9A4B33}
+.ox-btn:active{transform:scale(.96)}
+.ox-btn.correct{border-color:#6CC9A4;box-shadow:0 0 0 4px rgba(108,201,164,.32)}
+.ox-btn.wrong{border-color:#F1998A;box-shadow:0 0 0 4px rgba(241,153,138,.3);animation:shake .4s ease}
+
+/* 게임 2 — 짝맞추기 */
+.match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcol{display:flex;flex-direction:column;gap:6px}
+.mcol-label{margin:0 0 2px;font-size:10.5px;font-weight:900;color:#A08A74;letter-spacing:.02em}
+.mcard{
+  display:flex;align-items:center;gap:6px;text-align:left;padding:9px 9px;border-radius:16px;
+  border:2.5px solid #F2E3CE;background:#FFFCF6;font-size:11.5px;font-weight:800;line-height:1.35;
+  color:#5B4A3C;transition:transform .12s ease, border-color .15s, background .15s;
+}
+.mcard .mcard-emoji{font-size:16px;flex-shrink:0;line-height:1}
+.mcard .mcard-txt{min-width:0}
+.mcard.goal{background:#F4FAF0;border-color:#DEEED4}
+.mcard.act{background:#FBF7FF;border-color:#E7DDF3}
+.mcard.sel{border-color:#FFAE7E;background:#FFF2E3;transform:scale(1.02);box-shadow:0 0 0 3px rgba(255,174,126,.28)}
+.mcard.done{opacity:.55;border-color:#6CC9A4;background:#EFFAF3;text-decoration:line-through;text-decoration-color:#9FD7BE}
+.mcard.done::after{content:'✓';margin-left:auto;color:#3E9C74;font-weight:900}
+.mcard.wrong{border-color:#F1998A;background:#FFF0EC;animation:shake .4s ease}
+.match-tip{margin:9px 2px 0;font-size:10.5px;color:#A08A74;text-align:center;line-height:1.5}
+
+/* 게임 2 — 예산 라운드 */
+.budget-line{
+  margin:0 0 8px;font-size:11.5px;font-weight:900;color:#8A5A2C;background:#FFF4DC;
+  border:2px solid #F6E2B8;border-radius:12px;padding:6px 10px;text-align:center;
+}
+.budget-line b{color:#B4651F}
+.choice .c-text{flex:1;min-width:0}
+.choice .c-cost{font-size:10.5px;font-weight:900;color:#8A5A2C;background:#FFF3D6;border-radius:999px;padding:2px 7px;flex-shrink:0}
+.quiz.flash-ok{box-shadow:0 0 0 4px #8FD9BE, var(--shadow)}
+.quiz.flash-no{box-shadow:0 0 0 4px #FF9E8A, var(--shadow)}
+
+/* 모둠 대결 — 설정·순위·기록 */
+.team-count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 12px}
+.team-count button{
+  font-size:12px;font-weight:900;padding:9px 2px;border-radius:14px;background:#FBF3E6;
+  border:2px solid #F0DEC4;color:#8A7560;
+}
+.team-count button.on{background:linear-gradient(135deg,#FFE7DA,#FFF3D6);border-color:#FFC49F;color:#8A4A22;box-shadow:var(--shadow-sm)}
+.team-inputs{display:grid;gap:7px;margin-bottom:8px}
+.team-input{display:flex;align-items:center;gap:8px}
+.team-input span{
+  width:24px;height:24px;border-radius:50%;background:#EAF7F0;color:#2F6B52;font-size:11px;font-weight:900;
+  display:grid;place-items:center;flex-shrink:0;
+}
+.team-input input{
+  flex:1;min-width:0;font-family:inherit;font-size:14px;font-weight:900;color:var(--ink);
+  padding:10px 13px;border-radius:13px;border:2.5px solid #F0DCC2;background:#FFFCF6;outline:none;
+}
+.team-input input:focus{border-color:#F5B58F}
+.rank-list{display:grid;gap:6px;margin:10px 0 4px}
+.rank-row{
+  display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:10px 12px;
+  border-radius:16px;background:#FBF6EC;border:2px solid #F3E6D2;
+}
+.rank-row .rk-medal{font-size:17px;text-align:center}
+.rank-row .rk-name{font-size:13.5px;font-weight:900;color:#5B4A3C}
+.rank-row .rk-score{font-size:14px;font-weight:900;color:#8A5A2C}
+.rank-row .rk-acc{grid-column:2/4;font-size:10.5px;color:#9A8570}
+.rank-row.top{background:linear-gradient(120deg,#FFF6DC,#FFF0E4);border-color:#FFD9A0}
+.board-list{display:grid;gap:5px}
+.board-row{
+  display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:11.5px;color:#8A7560;
+  background:#FBF6EC;border-radius:11px;padding:7px 11px;
+}
+.board-row b{color:#5B4A3C;font-size:12px}
+
+/* 홈 — 분리배출 도감 띠 */
+.guide-strip{
+  width:100%;margin-top:11px;display:flex;align-items:center;gap:11px;text-align:left;
+  background:linear-gradient(120deg,#E9F8F1,#F6FBE8 60%,#EAF3FD);border:3px solid #fff;
+  border-radius:24px;padding:12px 14px;box-shadow:var(--shadow-sm);
+}
+.guide-strip:active{transform:scale(.99)}
+.gs-icon{
+  font-size:22px;width:44px;height:44px;border-radius:50%;background:#fff;flex-shrink:0;
+  display:grid;place-items:center;box-shadow:var(--shadow-sm);
+}
+.gs-body{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.gs-body b{font-size:14px;font-weight:900}
+.gs-body small{font-size:11.5px;color:#7F7060;line-height:1.4}
+.gs-go{font-size:12px;font-weight:900;color:#3E6E58;white-space:nowrap}
+
+/* 분리배출 방법 알기 — 본문 */
+.modal-card.wide{max-width:760px}
+.guide-wrap{padding-bottom:4px}
+.g-hero{
+  background:linear-gradient(150deg,#E7F8F0,#FFF8E4 58%,#FFE9DC);border:3px solid #fff;
+  border-radius:24px;padding:16px 17px 14px;box-shadow:var(--shadow-sm);margin-bottom:12px;
+}
+.g-hero-eyebrow{margin:0;font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#8A6A45}
+.g-hero-title{
+  margin:3px 0 0;font-family:'Jua','Pretendard','Noto Sans CJK KR','Noto Color Emoji',sans-serif;
+  font-weight:400;font-size:23px;color:#3F5A49;line-height:1.2;
+}
+.g-hero-sub{margin:4px 0 0;font-size:12.5px;font-weight:800;color:#6E7A64}
+.g-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.g-quick span{font-size:11px;font-weight:900;background:rgba(255,255,255,.88);padding:4px 9px;border-radius:999px;color:#6E5A47}
+
+.guide-nav{
+  position:sticky;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;padding:6px 0 9px;
+  margin-bottom:4px;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(var(--paper) 66%,rgba(255,253,248,.86));
+  scrollbar-width:none;
+}
+.modal-card .guide-nav{top:54px}
+.guide-nav::-webkit-scrollbar{display:none}
+#screen-guide .guide-nav{top:54px;background:linear-gradient(rgba(255,248,236,.96) 66%,rgba(255,248,236,.8))}
+.gnav{
+  flex-shrink:0;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:900;
+  background:#FFF7EA;border:2px solid var(--line);border-radius:999px;padding:6px 11px;color:#7C6650;
+  white-space:nowrap;transition:transform .12s ease;
+}
+.gnav span{font-size:12px}
+.gnav.on{background:#EAF7F0;border-color:#BEE6D4;color:#2F6B52}
+.gnav:active{transform:scale(.96)}
+
+.gsec{
+  position:relative;overflow:hidden;border-radius:22px;background:var(--paper);border:3px solid #fff;
+  box-shadow:var(--shadow-sm);padding:14px 15px 13px 19px;margin-bottom:12px;
+  scroll-margin-top:112px;
+}
+#screen-guide .gsec{scroll-margin-top:122px}
+.gsec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--tone,#E7D6BC)}
+.tone-paper{--tone:#F0CE8C}
+.tone-pet{--tone:#9FD7EE}
+.tone-can{--tone:#FFC29B}
+.tone-mint{--tone:#A9E2CB}
+.tone-lemon{--tone:#F3D878}
+.tone-core{--tone:#FFAE8E;background:linear-gradient(165deg,#FFF8EB,#FFEEE3)}
+.gsec-head{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.gsec-emoji{
+  font-size:21px;width:42px;height:42px;border-radius:14px;background:var(--tone,#F3E6D2);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.gsec-head h3{
+  font-family:'Jua','Pretendard','Noto Sans CJK KR','Noto Color Emoji',sans-serif;
+  font-weight:400;font-size:19px;margin:0;line-height:1.2;color:#463B31;
+}
+.g-tag{font-size:10.5px;font-weight:800;color:#947F68}
+.tone-core .gsec-head::after{
+  content:"핵심";margin-left:auto;font-size:10px;font-weight:900;color:#8A4A2C;
+  background:#FFDCC6;border-radius:999px;padding:3px 9px;
+}
+.g-lead{margin:0 0 10px;font-size:12.5px;line-height:1.65;color:#5F5044}
+.g-lead b{color:#8A5A34}
+.g-h{margin:14px 0 6px;font-size:12px;font-weight:900;letter-spacing:.02em;color:#6E5A47}
+.g-p{margin:0 0 8px;font-size:12.5px;line-height:1.68;color:#5F5044}
+.g-p b{color:#8A5A34}
+.g-steps{list-style:none;margin:0 0 4px;padding:0;counter-reset:gs}
+.g-steps li{
+  position:relative;padding:6px 0 6px 30px;font-size:12.5px;line-height:1.55;color:#5A4B3E;
+  counter-increment:gs;
+}
+.g-steps li::before{
+  content:counter(gs);position:absolute;left:0;top:6px;width:21px;height:21px;border-radius:50%;
+  background:#E6F6EE;color:#2F7A5C;font-size:11px;font-weight:900;display:grid;place-items:center;
+}
+.g-steps li b{color:#3F7C60}
+.g-no{list-style:none;margin:0 0 4px;padding:0}
+.g-no li{
+  display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;
+  padding:8px 0;border-bottom:1px dashed #EFE2CE;
+}
+.g-no li:last-child{border-bottom:0}
+.g-no b{font-size:12.5px;color:#5A4B3E}
+.g-to{
+  font-size:10px;font-weight:900;border-radius:999px;padding:2px 8px;white-space:nowrap;
+  background:#FDE9E0;color:#9A4B33;
+}
+.g-no small{grid-column:1/-1;font-size:11.5px;line-height:1.5;color:#8A7560}
+.g-table{display:grid;gap:0;margin:2px 0 4px}
+.g-table .gr{
+  display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;
+  padding:8px 0;border-bottom:1px dashed #EFE2CE;
+}
+.g-table .gr:last-child{border-bottom:0}
+.g-table b{font-size:12.5px;color:#5A4B3E}
+.g-table small{grid-column:1/-1;font-size:11.5px;line-height:1.5;color:#8A7560}
+.g-tip{
+  margin-top:11px;background:#EFFAF3;border:2px solid #CDEBDD;border-radius:14px;padding:9px 12px;
+  font-size:11.5px;line-height:1.6;color:#33664F;
+}
+.g-tip b{color:#256B4F}
+.g-core{
+  background:#FFFDF6;border:2px solid #FFE2C6;border-radius:16px;padding:11px 12px 10px;margin:2px 0 4px;
+}
+.g-core-title{margin:0 0 8px;font-size:11.5px;font-weight:900;color:#8A5A2C}
+.layer-stack{display:flex;flex-direction:column;gap:4px}
+.layer{
+  height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:10.5px;font-weight:900;letter-spacing:.01em;
+}
+.layer.l-paper{background:#F5E2BC;color:#7A5A22;width:100%}
+.layer.l-pe{background:#CFEAF6;color:#245C78;width:96%;margin:0 auto}
+.layer.l-alu{background:linear-gradient(120deg,#EDEFF3,#C7CDD8);color:#4A5260;width:92%;margin:0 auto}
+.layer-note{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.layer-note .ln-item{font-size:11px;line-height:1.5;color:#7A6450}
+.layer-note .ln-item b{color:#5B4632}
+.g-flow{list-style:none;margin:0 0 4px;padding:0;counter-reset:gf}
+.g-flow li{
+  position:relative;padding:6px 0 6px 28px;font-size:12px;line-height:1.55;color:#5A4B3E;counter-increment:gf;
+}
+.g-flow li::before{
+  content:counter(gf);position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;
+  background:#FFE9D8;color:#9A5326;font-size:10.5px;font-weight:900;display:grid;place-items:center;
+}
+.g-flow li b{color:#95481F}
+.g-foot{margin:12px 2px 4px;text-align:center;font-size:10.5px;color:#A18B73}
+@media(min-width:720px){
+  .bin{flex:1 1 calc(14.28% - 7px);max-width:calc(14.28% - 7px)}
+  .bin-row:not(.cols-7) .bin{flex:1 1 calc(25% - 7px);max-width:calc(25% - 7px)}
+  .gsec{padding:16px 18px 15px 22px}
+  .gsec-head h3{font-size:21px}
+  .g-lead,.g-p{font-size:13px}
+}
+
+@media(max-width:430px){
+  .brand-txt{display:none}
+  .brand-mark{font-size:24px}
+  .home-btn{padding:0 9px}
+}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
   .confetti{display:none}
@@ -471,6 +750,7 @@ img{max-width:100%;display:block}
       <span class="brand-txt">동글마을 <b>에코 대모험</b></span>
     </button>
     <div class="top-actions">
+      <button class="home-btn" id="navHome" aria-label="메인으로 돌아가기"><span aria-hidden="true">🏠</span> 메인으로</button>
       <button class="icon-btn" id="btnSound" aria-label="소리 켜기" aria-pressed="false" title="소리">🔊</button>
       <button class="icon-btn box-btn" id="btnBox" aria-label="내 보물함 열기" title="내 보물함">🎁<span class="noti" id="boxCount">0</span></button>
     </div>
@@ -527,7 +807,22 @@ img{max-width:100%;display:block}
         <span class="bs-go">열기 ›</span>
       </button>
 
-      <p class="home-note">🌱 <b>새싹 모드</b>(초등·기초)와 🔥 <b>탐험가 모드</b>(중등·도전) 중에 골라 시작해요. 모은 보물은 이 기기에 차곡차곡 저장돼요.</p>
+      <button class="guide-strip" id="homeGuide">
+        <span class="gs-icon">💡</span>
+        <span class="gs-body">
+          <b>분리배출 방법 알기</b>
+          <small>우유팩·멸균팩은 왜 따로? 종이·플라스틱·유리까지 한눈에</small>
+        </span>
+        <span class="gs-go">도감 보기 ›</span>
+      </button>
+
+      <p class="home-note">🌱 <b>새싹 모드</b>(입문·기본)와 🔥 <b>탐험가 모드</b>(심화·실전) 중에 골라 시작해요. 모은 보물은 이 기기에 차곡차곡 저장돼요.</p>
+    </section>
+
+    <!-- 분리배출 방법 알기 -->
+    <section class="screen" id="screen-guide" hidden>
+      <button class="back" data-back>‹ 마을로</button>
+      <div id="guideBody"></div>
     </section>
 
     <!-- 난이도 선택 -->
@@ -577,6 +872,7 @@ img{max-width:100%;display:block}
           <div class="item-card" id="g1Item">
             <span class="item-emoji">📰</span>
             <span class="item-name">신문지</span>
+            <span class="item-clue" id="g1Clue" hidden></span>
           </div>
         </div>
         <div class="combo" id="g1Combo" hidden>🔥 콤보 <b>2</b></div>
@@ -586,7 +882,10 @@ img{max-width:100%;display:block}
 
       <div class="bin-wrap">
         <div class="bin-row" id="g1Bins"></div>
-        <button class="hint-btn" id="g1Hint">🔍 돋보기 힌트 <b id="g1HintN">3</b></button>
+        <div class="hint-row">
+          <button class="hint-btn" id="g1Hint">🔍 돋보기 힌트 <b id="g1HintN">3</b></button>
+          <button class="hint-btn guide-btn" id="g1Guide">💡 분리배출 방법 알기</button>
+        </div>
         <p class="stage-tip" id="g1StageTip"></p>
       </div>
     </section>
@@ -600,10 +899,19 @@ img{max-width:100%;display:block}
           <span class="hud-name" id="g2StageName"></span>
         </div>
         <div class="hud-right">
-          <span class="gem-count" id="g2GemCount">💎 0</span>
+          <div class="hearts" id="g2Hearts" aria-label="하트 3개"></div>
           <div class="score" aria-label="점수"><span id="g2Score">0</span><small>점</small></div>
         </div>
       </div>
+
+      <div class="g2-status">
+        <span class="g2-roundtag" id="g2RoundTag">짝맞추기</span>
+        <span class="q-num" id="g2QNum">Q1 / 3</span>
+        <span class="combo2" id="g2Combo" hidden>🔥 x2</span>
+        <span class="gem-count" id="g2GemCount">💎 0</span>
+      </div>
+
+      <div class="team-board" id="g2Teams" hidden></div>
 
       <div class="map-track" id="g2Map" aria-label="보물 지도"></div>
 
@@ -613,7 +921,7 @@ img{max-width:100%;display:block}
           <span class="chapter-badge" id="g2Badge">🐰</span>
         </div>
         <div class="chapter-head">
-          <span class="chapter-kicker" id="g2Kicker">CHAPTER 1 · 새싹이 토끼</span>
+          <span class="chapter-kicker" id="g2Kicker">CHAPTER 1 · 새싹이</span>
           <h2 id="g2Title">목마른 동글숲</h2>
           <div class="sdg-chips" id="g2Chips"></div>
         </div>
@@ -621,13 +929,14 @@ img{max-width:100%;display:block}
 
       <div class="story-bubble" id="g2Story"></div>
 
+      <div class="timer-bar" id="g2TimerWrap" hidden><i id="g2Timer"></i></div>
+
       <div class="quiz" id="g2Quiz">
         <div class="q-head">
-          <span class="q-num" id="g2QNum">Q1</span>
-          <span class="q-friend" id="g2QFriend">🐰 새싹이의 질문</span>
+          <span class="q-friend" id="g2QFriend">🐰 새싹이의 미션</span>
         </div>
         <h3 class="q-text" id="g2QText"></h3>
-        <div class="choices" id="g2Choices"></div>
+        <div id="g2Body"></div>
         <div class="feedback" id="g2Feedback" hidden></div>
         <button class="primary wide" id="g2Next" hidden>다음 ›</button>
       </div>
@@ -663,13 +972,19 @@ const GOALS = {
   17:{name:'지구촌 협력', short:'협력', color:'#9FB3C8'}
 };
 
+/* 분리배출 통 — 초급은 4개(종이·플라스틱·캔·유리·일반), 고급은 7개(종이팩·음식물·전용 수거함 추가) */
 const BINS = {
-  paper:{emoji:'📦', label:'종이', color:'#F3D9A4', ink:'#7A5A22', sample:'신문지·상자'},
-  plastic:{emoji:'🧴', label:'플라스틱', color:'#BFE3F5', ink:'#245C78', sample:'페트병·비닐'},
+  paper:{emoji:'📄', label:'종이', color:'#F3D9A4', ink:'#7A5A22', sample:'신문·상자'},
+  carton:{emoji:'🥛', label:'종이팩', color:'#FFE3BC', ink:'#8A5A20', sample:'우유·두유팩'},
+  plastic:{emoji:'🧴', label:'플라스틱', color:'#BFE3F5', ink:'#245C78', sample:'페트·비닐'},
   can:{emoji:'🥫', label:'캔·유리', color:'#FFD4B8', ink:'#8A4C24', sample:'캔·병'},
-  general:{emoji:'🗑️', label:'일반', color:'#DCD6CE', ink:'#5B544C', sample:'오염된 것'},
-  food:{emoji:'🍎', label:'음식물', color:'#CDE8B5', ink:'#3F6B2A', sample:'남은 음식'}
+  food:{emoji:'🍎', label:'음식물', color:'#CDE8B5', ink:'#3F6B2A', sample:'남은 음식'},
+  general:{emoji:'🗑️', label:'일반', color:'#DCD6CE', ink:'#5B544C', sample:'오염·복합'},
+  special:{emoji:'🔋', label:'수거함', color:'#DCD3F0', ink:'#4A3B78', sample:'건전지·전구'}
 };
+
+const BIN_ORDER_SPROUT = ['paper','plastic','can','general'];
+const BIN_ORDER_EXPLORER = ['paper','carton','plastic','can','food','general','special'];
 
 const G1_REWARDS = [
   {key:'acorn', emoji:'🌰', name:'도토리 배지', desc:'동글숲 공원을 깨끗하게!'},
@@ -677,165 +992,494 @@ const G1_REWARDS = [
   {key:'sprout', emoji:'🌱', name:'황금 새싹', desc:'재활용 공장의 비밀을 찾았어요!'}
 ];
 
-/* 게임 1 — 스테이지별 쓰레기 아이템
-   tier 1 = 새싹 모드에도 나옴, tier 2 = 탐험가 모드 추가 */
 const STAGES = [
   {
     id:'park', name:'동글숲 공원', bg:'img/stage_park.jpg',
     intro:'동글숲 공원에 쓰레기가 가득해요. 친구들이 놀 수 있게 깨끗하게 치워 볼까요?',
-    time:{sprout:9, explorer:6.5},
-    items:[
-      {emoji:'📰', name:'신문지', bin:'paper', tier:1, tip:'신문지는 종이류! 물에 젖지 않게 묶어서 버려요.'},
-      {emoji:'🧴', name:'페트병', bin:'plastic', tier:1, tip:'페트병은 내용물을 비우고 라벨을 떼면 플라스틱!'},
-      {emoji:'🥫', name:'음료수 캔', bin:'can', tier:1, tip:'캔은 비우고 가볍게 눌러서 캔·유리!'},
-      {emoji:'🍬', name:'과자 봉지', bin:'general', tier:1, tip:'과자 봉지는 재활용이 안 되는 일반 쓰레기예요.'},
-      {emoji:'🍂', name:'나뭇가지', bin:'general', tier:1, tip:'공원의 나뭇가지는 일반 쓰레기로 버려요.'},
-      {emoji:'🛍️', name:'비닐봉지', bin:'plastic', tier:1, tip:'깨끗한 비닐봉지는 비닐류(플라스틱)로!'},
-      {emoji:'🥛', name:'우유팩', bin:'paper', tier:2, tip:'우유팩은 씻어서 펴 말리면 종이팩으로 재활용!'},
-      {emoji:'🍎', name:'사과 껍질', bin:'food', tier:2, tip:'사과 껍질은 음식물 쓰레기예요.'},
-      {emoji:'🥤', name:'빨대', bin:'general', tier:2, tip:'빨대는 너무 작고 가벼워 일반 쓰레기로!'}
-    ]
+    time:{sprout:12, explorer:8}
   },
   {
     id:'snack', name:'학교 앞 분식집', bg:'img/stage_snack.jpg',
     intro:'분식집 앞에 점심 쓰레기가 수북해요. 바르게 나눠서 마을을 반짝이게 해요!',
-    time:{sprout:8, explorer:6},
-    items:[
-      {emoji:'🍜', name:'컵라면 용기', bin:'general', tier:1, tip:'컵라면 용기는 씻어도 재활용이 어려워 일반 쓰레기!'},
-      {emoji:'🥢', name:'일회용 젓가락', bin:'general', tier:1, tip:'일회용 젓가락은 일반 쓰레기예요.'},
-      {emoji:'🍾', name:'유리병', bin:'can', tier:1, tip:'유리병은 비우고 캔·유리로!'},
-      {emoji:'🥛', name:'요구르트병', bin:'plastic', tier:1, tip:'요구르트병은 물로 헹궈 플라스틱으로!'},
-      {emoji:'🥫', name:'참치캔', bin:'can', tier:1, tip:'참치캔은 기름을 닦고 캔·유리로!'},
-      {emoji:'📦', name:'종이 상자', bin:'paper', tier:1, tip:'종이 상자는 펴서 종이류로!'},
-      {emoji:'🍕', name:'기름 묻은 종이', bin:'general', tier:2, tip:'기름때가 밴 종이는 재활용이 안 돼요.'},
-      {emoji:'🍌', name:'남은 떡볶이', bin:'food', tier:2, tip:'남은 음식은 음식물 쓰레기로!'},
-      {emoji:'🧃', name:'빨대 달린 음료팩', bin:'paper', tier:2, tip:'음료팩은 빨대를 빼고 씻어서 종이팩으로!'}
-    ]
+    time:{sprout:11, explorer:7}
   },
   {
     id:'factory', name:'비밀 재활용 공장', bg:'img/stage_factory.jpg',
     intro:'동글마을의 비밀 재활용 공장! 마지막 관문을 통과하면 특별한 선물이 기다려요.',
-    time:{sprout:7.5, explorer:5.5},
-    items:[
-      {emoji:'📦', name:'택배 상자', bin:'paper', tier:1, tip:'택배 상자는 테이프를 떼고 펴서 종이류로!'},
-      {emoji:'🧊', name:'스티로폼', bin:'plastic', tier:1, tip:'깨끗한 스티로폼은 플라스틱으로 재활용!'},
-      {emoji:'🥫', name:'알루미늄 캔', bin:'can', tier:1, tip:'알루미늄 캔도 캔·유리로!'},
-      {emoji:'🧴', name:'페트병', bin:'plastic', tier:1, tip:'페트병은 라벨을 떼고 플라스틱으로!'},
-      {emoji:'🍵', name:'깨진 유리컵', bin:'general', tier:2, tip:'깨진 유리는 다칠 수 있어 신문지에 싸서 일반 쓰레기로!'},
-      {emoji:'🪥', name:'치약통', bin:'general', tier:2, tip:'치약통은 재활용이 안 되는 일반 쓰레기예요.'},
-      {emoji:'🥚', name:'종이 계란판', bin:'paper', tier:2, tip:'종이 계란판은 종이류로!'},
-      {emoji:'🧃', name:'주스 팩', bin:'paper', tier:2, tip:'주스 팩은 씻어서 펴면 종이팩!'},
-      {emoji:'🍱', name:'남은 도시락', bin:'food', tier:2, tip:'먹다 남은 음식은 음식물 쓰레기로!'}
-    ]
+    time:{sprout:10, explorer:6.5}
   }
 ];
 
-/* 게임 2 — 챕터 */
+/* =========================================================
+   쓰레기 아이템 풀
+   - 초급(sprout) 30가지 : 일상에서 자주 보는 대표 품목, 종이·플라스틱·캔·유리·일반 4개 통
+   - 고급(explorer) 45가지 : 헷갈리는 함정·예외·복합재질, 7개 통
+   ========================================================= */
+const ITEMS_EASY = [
+  /* ---- 종이 ---- */
+  {id:'e01', emoji:'📰', name:'신문지', bin:'paper', clue:'글씨가 빽빽한 종이', tip:'신문지는 종이류! 젖지 않게 끈으로 묶어서 내놓아요.'},
+  {id:'e02', emoji:'📦', name:'택배 상자', bin:'paper', clue:'택배가 들어 있던 상자', tip:'테이프와 송장을 떼고 반듯하게 펴서 종이류로!'},
+  {id:'e03', emoji:'📚', name:'다 읽은 책', bin:'paper', clue:'표지가 있는 두꺼운 종이', tip:'비닐 커버와 스프링을 떼고 종이류로!'},
+  {id:'e04', emoji:'📄', name:'찢어진 공책', bin:'paper', clue:'글씨가 쓰인 공책 종이', tip:'깨끗한 공책 종이는 종이류로!'},
+  {id:'e05', emoji:'🧻', name:'화장지 심', bin:'paper', clue:'두루마리 가운데의 종이 통', tip:'화장지 심은 종이류! 납작하게 눌러 담아요.'},
+  {id:'e06', emoji:'📦', name:'골판지', bin:'paper', clue:'울퉁불퉁 두꺼운 종이', tip:'테이프를 떼고 펴서 종이류로!'},
+  {id:'e07', emoji:'🥚', name:'종이 계란판', bin:'paper', clue:'달걀이 담겼던 종이 판', tip:'깨끗한 종이 계란판은 종이류로!'},
+  {id:'e08', emoji:'🗞️', name:'전단지', bin:'paper', clue:'우편함에 들어온 광고 종이', tip:'전단지도 종이류! 비닐 포장만 떼어요.'},
+
+  /* ---- 플라스틱 ---- */
+  {id:'e09', emoji:'🧴', name:'투명 페트병', bin:'plastic', clue:'속이 훤히 보이는 물병', tip:'비우고·헹구고·라벨 떼고·찌그러뜨려 뚜껑을 닫아 플라스틱으로!'},
+  {id:'e10', emoji:'🥤', name:'색이 있는 페트병', bin:'plastic', clue:'갈색·파란색이 든 음료 병', tip:'색이 있는 페트병은 투명 페트병과 따로, 플라스틱으로!'},
+  {id:'e11', emoji:'🥛', name:'요구르트병', bin:'plastic', clue:'작고 뚜껑이 있는 병', tip:'물로 헹궈서 플라스틱으로!'},
+  {id:'e12', emoji:'🧴', name:'샴푸통', bin:'plastic', clue:'욕실에 있던 펌프 용기', tip:'내용물을 비우고 플라스틱으로! 펌프는 빼 주세요.'},
+  {id:'e13', emoji:'🛍️', name:'깨끗한 비닐봉지', bin:'plastic', clue:'마르고 깨끗한 비닐 봉지', tip:'깨끗하고 물기 없는 비닐은 플라스틱(비닐류)으로!'},
+  {id:'e14', emoji:'🧊', name:'아이스크림 통', bin:'plastic', clue:'깨끗한 플라스틱 통', tip:'헹궈서 플라스틱으로! 뚜껑과 함께 버려도 돼요.'},
+  {id:'e15', emoji:'🍱', name:'씻은 반찬통', bin:'plastic', clue:'음식물을 비운 도시락 통', tip:'깨끗이 씻은 반찬통은 플라스틱으로!'},
+  {id:'e16', emoji:'🧴', name:'세제통', bin:'plastic', clue:'빨래 세제가 든 통', tip:'비우고 헹궈서 플라스틱으로!'},
+  {id:'e17', emoji:'🧴', name:'핸드크림 통', bin:'plastic', clue:'작은 플라스틱 용기', tip:'내용물을 다 쓰고 플라스틱으로!'},
+
+  /* ---- 캔·유리 ---- */
+  {id:'e18', emoji:'🥫', name:'음료수 캔', bin:'can', clue:'콜라가 든 캔', tip:'비우고 가볍게 눌러 캔·유리로!'},
+  {id:'e19', emoji:'🍾', name:'유리병', bin:'can', clue:'속이 보이는 유리 병', tip:'비우고 헹궈서 캔·유리로! 뚜껑은 따로 빼요.'},
+  {id:'e20', emoji:'🥫', name:'참치캔', bin:'can', clue:'납작한 식품 캔', tip:'기름을 닦고 캔·유리로!'},
+  {id:'e21', emoji:'🍶', name:'간장병', bin:'can', clue:'간장이 든 유리 병', tip:'비우고 헹궈서 캔·유리로!'},
+  {id:'e22', emoji:'🥫', name:'알루미늄 캔', bin:'can', clue:'가볍고 잘 눌리는 캔', tip:'알루미늄 캔도 캔·유리로!'},
+  {id:'e23', emoji:'🍯', name:'꿀병', bin:'can', clue:'뚜껑이 있는 유리 단지', tip:'깨끗이 헹궈 캔·유리로!'},
+  {id:'e24', emoji:'🫙', name:'잼병', bin:'can', clue:'잼이 든 유리 병', tip:'헹궈서 캔·유리로! 뚜껑은 철이면 함께, 플라스틱이면 따로.'},
+
+  /* ---- 일반 ---- */
+  {id:'e25', emoji:'🍬', name:'과자 봉지', bin:'general', clue:'반짝이는 비닐 봉지', tip:'과자 봉지는 안이 은박·비닐이 섞여 있어 일반 쓰레기!'},
+  {id:'e26', emoji:'🥢', name:'일회용 젓가락', bin:'general', clue:'나무 젓가락', tip:'일회용 젓가락은 일반 쓰레기!'},
+  {id:'e27', emoji:'🧻', name:'사용한 휴지', bin:'general', clue:'구겨진 화장지', tip:'사용한 휴지는 일반 쓰레기!'},
+  {id:'e28', emoji:'🥤', name:'빨대', bin:'general', clue:'음료에 꽂혀 있던 가는 통', tip:'빨대는 작고 가벼워 일반 쓰레기!'},
+  {id:'e29', emoji:'🧽', name:'다 쓴 수세미', bin:'general', clue:'설거지하던 수세미', tip:'수세미는 일반 쓰레기!'},
+  {id:'e30', emoji:'🎈', name:'터진 풍선', bin:'general', clue:'고무로 만든 풍선', tip:'터진 풍선은 고무라 일반 쓰레기!'}
+];
+
+const ITEMS_HARD = [
+  /* ---- 종이 (떼어 내고 버리기) ---- */
+  {id:'h01', emoji:'📚', name:'비닐 커버 씌운 문제집', bin:'paper', tip:'비닐 커버를 벗기고 종이류로!',
+   why:'비닐 커버가 붙은 채로 물에 들어가면 비닐은 풀리지 않고 종이 섬유 사이에 섞여요.'},
+  {id:'h02', emoji:'🗒️', name:'스프링 노트', bin:'paper', tip:'금속 스프링을 떼고 종이류로!',
+   why:'스프링은 종이 섬유가 아니라서 제지 기계에 걸리거나 재생지에 섞여 품질을 떨어뜨려요.'},
+  {id:'h03', emoji:'🛍️', name:'종이 쇼핑백', bin:'paper', tip:'손잡이 끈을 떼고 펴서 종이류로!',
+   why:'끈·리본은 종이가 아니에요. 재생지에 섞이면 섬유가 고르지 않게 돼요.'},
+
+  /* ---- 종이팩 · 멸균팩 (핵심 함정) ---- */
+  {id:'h04', emoji:'🥛', name:'우유팩', bin:'carton', tip:'비우고 헹군 뒤 펼쳐 말려 종이팩 전용함으로!',
+   why:'우유팩은 종이에 비닐을 입힌 재질이에요. 일반 종이와 함께 풀리지 않아 따로 모아야 100% 천연펄프로 다시 태어나요.'},
+  {id:'h05', emoji:'🧃', name:'두유팩 (멸균팩)', bin:'carton', tip:'은박이 든 멸균팩도 종이팩! 헹궈 펴서 전용함으로.',
+   why:'멸균팩은 종이·비닐·알루미늄을 6겹으로 붙인 샌드위치예요. 일반 종이에 섞이면 은박 찌꺼기가 펄프를 망쳐요.'},
+  {id:'h06', emoji:'🧃', name:'주스팩 (멸균팩)', bin:'carton', tip:'빨대를 빼고 헹궈 펴 말려 종이팩으로!',
+   why:'멸균팩은 상온에서 오래 보관하려고 알루미늄 층을 넣어요. 종이팩 전용 수거함에 따로 모아 주세요.'},
+  {id:'h07', emoji:'🥛', name:'빨대 꽂힌 우유팩', bin:'carton', tip:'빨대를 빼고 우유팩만 헹궈 종이팩으로!',
+   why:'빨대는 플라스틱·복합재질이라 종이팩과 함께 넣으면 안 돼요. 빼낸 빨대는 일반 쓰레기예요.'},
+
+  /* ---- 플라스틱 ---- */
+  {id:'h08', emoji:'🥛', name:'우유팩 플라스틱 뚜껑', bin:'plastic', tip:'뚜껑은 플라스틱, 팩은 종이팩. 따로 버려요!',
+   why:'한 물건이라도 재질이 다르면 꼭 나눠야 해요. 뚜껑이 붙은 채로 가면 종이팩 재활용이 안 돼요.'},
+  {id:'h09', emoji:'🥤', name:'유색 페트병', bin:'plastic', tip:'색이 있는 페트병은 일반 플라스틱으로!',
+   why:'투명 페트병만 다시 페트병으로 재활용돼요. 색이 들면 재생 원료로 쓰기 어려워요.'},
+  {id:'h10', emoji:'🧴', name:'라벨 안 뗀 투명 페트병', bin:'plastic', tip:'라벨을 떼고 찌그러뜨려 뚜껑을 닫아 플라스틱으로!',
+   why:'라벨과 접착제가 남으면 재생 원료 품질이 떨어져요. 라벨은 떼서 일반 쓰레기로!'},
+  {id:'h11', emoji:'🍬', name:'깨끗한 비닐 포장 필름', bin:'plastic', tip:'깨끗하고 물기 없는 비닐은 비닐류(플라스틱)로!',
+   why:'비닐은 이물질과 물기가 없을 때만 재활용돼요. 봉투 안에 봉투를 넣어 한데 묶어요.'},
+  {id:'h12', emoji:'🧊', name:'흰 스티로폼 상자', bin:'plastic', tip:'깨끗한 흰 스티로폼은 플라스틱으로!',
+   why:'흰 스티로폼은 깨끗할 때만 재활용돼요. 색이 있거나 코팅된 것은 일반 쓰레기예요.'},
+  {id:'h13', emoji:'🧴', name:'세제 리필 파우치', bin:'plastic', tip:'내용물을 비우고 말려 비닐류로!',
+   why:'리필 파우치는 비닐 재질이에요. 남은 세제를 모두 비우고 물기 없이 말려야 해요.'},
+  {id:'h14', emoji:'🧊', name:'물 아이스팩 (비닐)', bin:'plastic', tip:'물은 하수구에 버리고 비닐은 말려 비닐류로!',
+   why:'물 아이스팩의 비닐은 깨끗하면 재활용돼요. 젤 아이스팩은 전혀 달라요.'},
+  {id:'h15', emoji:'🧻', name:'물티슈 케이스', bin:'plastic', tip:'라벨을 떼고 플라스틱으로!',
+   why:'물티슈 케이스는 단단한 플라스틱이라 재활용돼요. 비닐 포장은 따로 버려요.'},
+  {id:'h16', emoji:'🍱', name:'PP 도시락 용기', bin:'plastic', tip:'음식물을 비우고 헹궈서 플라스틱으로!',
+   why:'PP·PS 용기는 씻어서 재질 표시를 확인하면 재활용돼요. 기름기가 남으면 일반으로!'},
+  {id:'h17', emoji:'🧴', name:'핸드워시 리필 용기', bin:'plastic', tip:'비우고 헹궈서 플라스틱으로!',
+   why:'펌프와 뚜껑은 빼고 몸통만 헹궈서 내놓으면 재활용이 잘 돼요.'},
+
+  /* ---- 캔 · 유리 ---- */
+  {id:'h18', emoji:'🔥', name:'부탄가스', bin:'can', tip:'가스를 완전히 빼고 캔·유리로!',
+   why:'남은 가스가 있으면 수거 중 불이 날 수 있어요. 바람이 잘 통하는 곳에서 끝까지 빼 주세요.'},
+  {id:'h19', emoji:'🥫', name:'통조림 뚜껑', bin:'can', tip:'씻어서 캔 안에 넣어 캔·유리로!',
+   why:'철 뚜껑은 캔과 같은 금속이라 함께 재활용돼요. 날카로우니 캔 속에 넣어 다치지 않게 해요.'},
+  {id:'h20', emoji:'🍶', name:'소스병', bin:'can', tip:'비우고 헹궈서 캔·유리로!',
+   why:'유리병은 같은 유리끼리 모아야 다시 유리병이 돼요. 뚜껑은 재질에 따라 따로!'},
+  {id:'h21', emoji:'💊', name:'유리 약병', bin:'can', tip:'비우고 헹궈서 캔·유리로!',
+   why:'약병의 유리는 일반 유리병과 같은 재질이에요. 남은 약은 약국에 맡기고 병만 버려요.'},
+  {id:'h22', emoji:'🫙', name:'유리 음료병', bin:'can', tip:'비우고 헹궈서 캔·유리로!',
+   why:'유리병을 깨뜨리면 재활용이 안 돼요. 통째로 넣고 뚜껑만 따로 빼요.'},
+  {id:'h23', emoji:'🥡', name:'알루미늄 배달 용기', bin:'can', tip:'음식물을 비우고 헹궈 캔·유리로!',
+   why:'알루미늄은 캔과 함께 재활용되는 금속이에요. 기름은 닦아서 내놓아요.'},
+
+  /* ---- 일반 (함정) ---- */
+  {id:'h24', emoji:'🧾', name:'영수증 (감열지)', bin:'general', tip:'영수증은 종이처럼 보여도 일반 쓰레기!',
+   why:'영수증은 열을 받으면 글씨가 나타나는 감열지예요. 화학 코팅이 있어 물에 풀리지 않고 재생지를 오염시켜요.'},
+  {id:'h25', emoji:'🍕', name:'기름 묻은 피자박스', bin:'general', tip:'기름 밴 부분은 일반, 깨끗한 부분만 찢어 종이류로!',
+   why:'기름은 물에 풀리지 않아 펄프에 섞이면 재생지에 얼룩과 냄새가 남아요.'},
+  {id:'h26', emoji:'☕', name:'코팅 종이컵', bin:'general', tip:'안쪽이 코팅된 종이컵은 일반 쓰레기!',
+   why:'종이컵 안쪽은 물이 새지 않게 비닐로 코팅돼 있어요. 종이 섬유와 비닐이 분리되지 않아요.'},
+  {id:'h27', emoji:'🪥', name:'칫솔', bin:'general', tip:'칫솔은 일반 쓰레기!',
+   why:'손잡이(플라스틱)와 솔(나일론)이 붙어 있어 나눌 수 없어요. 복합재질은 재활용이 안 돼요.'},
+  {id:'h28', emoji:'🧴', name:'치약 튜브', bin:'general', tip:'치약 튜브는 일반 쓰레기!',
+   why:'튜브는 플라스틱과 알루미늄이 여러 겹 붙은 복합재질이라 재활용이 안 돼요.'},
+  {id:'h29', emoji:'🪞', name:'깨진 거울', bin:'general', tip:'신문지에 싸서 일반(불연성)으로!',
+   why:'거울은 유리 뒤에 금속 막을 입혀서 유리병과 함께 녹지 않아요. 다치지 않게 감싸서 버려요.'},
+  {id:'h30', emoji:'🏺', name:'깨진 도자기', bin:'general', tip:'신문지에 싸서 일반(불연성)으로!',
+   why:'도자기는 유리보다 훨씬 높은 온도에서 구워요. 유리병 재활용에 섞이면 흠과 균열이 생겨요.'},
+  {id:'h31', emoji:'🔮', name:'내열유리 컵', bin:'general', tip:'내열유리는 유리병이 아니에요. 일반(불연성)으로!',
+   why:'내열유리는 녹는 온도가 달라 유리병과 섞으면 재생 유리가 깨져요.'},
+  {id:'h32', emoji:'🍜', name:'색깔 스티로폼 컵라면 용기', bin:'general', tip:'색이 있거나 코팅된 스티로폼은 일반 쓰레기!',
+   why:'흰 스티로폼만 재활용돼요. 색·코팅·음식물이 밴 용기는 재활용이 안 돼요.'},
+  {id:'h33', emoji:'🧸', name:'플라스틱 장난감', bin:'general', tip:'장난감은 일반 쓰레기! (큰 것은 재활용 센터에 문의)',
+   why:'여러 재질·도색·나사가 섞여 있어 재활용이 어려워요.'},
+  {id:'h34', emoji:'🧤', name:'고무장갑', bin:'general', tip:'고무장갑은 일반 쓰레기!',
+   why:'고무는 플라스틱과 다른 재질이라 함께 녹지 않아요.'},
+  {id:'h35', emoji:'🥚', name:'달걀껍데기', bin:'general', tip:'달걀껍데기는 음식물이 아니라 일반 쓰레기!',
+   why:'달걀껍데기는 딱딱해서 사료·퇴비로 쓰기 어려워요. 음식물 쓰레기가 아니에요.'},
+  {id:'h36', emoji:'🍗', name:'닭뼈', bin:'general', tip:'닭뼈는 음식물이 아니라 일반 쓰레기!',
+   why:'닭·오리 뼈는 잘 부서지지 않아 음식물 처리 시설의 기계에 무리를 줘요.'},
+  {id:'h37', emoji:'🧅', name:'양파껍질', bin:'general', tip:'양파껍질은 음식물이 아니라 일반 쓰레기!',
+   why:'양파·마늘·파 껍질은 질겨서 음식물로 처리되지 않아요.'},
+  {id:'h38', emoji:'☕', name:'커피 찌꺼기', bin:'general', tip:'커피 찌꺼기는 물기를 짜서 일반 쓰레기로!',
+   why:'커피 찌꺼기는 수분이 많고 염분·카페인이 있어 음식물 쓰레기로 배출할 수 없어요.'},
+  {id:'h39', emoji:'🧊', name:'젤 아이스팩', bin:'general', tip:'젤 아이스팩은 내용물을 비닐에 담아 일반으로!',
+   why:'젤은 물처럼 버릴 수 없고 재활용도 안 돼요. 내용물을 비닐에 담아 종량제 봉투에 넣어요.'},
+
+  /* ---- 음식물 ---- */
+  {id:'h40', emoji:'🍚', name:'남은 밥', bin:'food', tip:'남은 밥은 음식물 쓰레기! 물기는 빼고 버려요.',
+   why:'밥·국·반찬처럼 먹을 수 있는 음식은 음식물 쓰레기예요. 물기를 빼야 냄새가 덜 나요.'},
+  {id:'h41', emoji:'🍎', name:'사과 껍질', bin:'food', tip:'사과 껍질은 음식물 쓰레기!',
+   why:'과일 껍질은 잘 썩어서 사료·퇴비로 다시 태어나요.'},
+  {id:'h42', emoji:'🍌', name:'바나나 껍질', bin:'food', tip:'바나나 껍질은 음식물 쓰레기!',
+   why:'과일 껍질은 음식물 쓰레기예요. 비닐·스티커는 떼고 버려요.'},
+
+  /* ---- 전용 수거함 ---- */
+  {id:'h43', emoji:'🔋', name:'건전지', bin:'special', tip:'건전지는 주민센터·아파트 전용 수거함으로!',
+   why:'건전지에는 수은·카드뮴 같은 유해물질이 있어요. 일반 쓰레기로 버리면 땅과 물을 오염시켜요.'},
+  {id:'h44', emoji:'🔌', name:'보조배터리', bin:'special', tip:'단자에 테이프를 붙여 전용 수거함으로!',
+   why:'리튬 배터리는 눌리거나 열을 받으면 불이 날 수 있어요. 단자를 막고 전용함에 넣어요.'},
+  {id:'h45', emoji:'💡', name:'형광등', bin:'special', tip:'깨지지 않게 그대로 전용 수거함으로!',
+   why:'형광등에는 수은이 들어 있어요. 깨뜨리면 수은이 퍼지니 그대로 넣어요.'}
+];
+
+/* 게임 2 — 챕터 (초등: 짝맞추기·OX·상황 선택 / 중등: 예산·목표 연결) */
 const CHAPTERS = [
   {
     id:'c1', no:1, title:'목마른 동글숲', friend:'새싹이', friendEmoji:'🐰',
     emoji:'💧', goals:[6,3],
-    story:'한여름, 동글숲의 작은 샘이 말라 버렸어요. 새싹이의 상추밭도 바싹 말랐지요. 물을 아끼고 깨끗하게 지키는 방법을 찾아야 해요!',
+    story:'한여름, 동글숲의 샘이 말랐어요. 새싹이의 상추밭도 바싹 말랐지요!',
     gem:{emoji:'💧', name:'물빛 보석'},
     sticker:{emoji:'🐦', name:'물총새', fact:'물총새는 맑은 물에서만 살 수 있어요. 물이 깨끗해야 우리도 물총새도 건강해요.'},
     easy:[
-      {q:'양치할 때 물을 아끼는 방법은 무엇일까요?', choices:['수도꼭지를 계속 틀어 둔다','컵에 물을 받아 쓴다','물을 아주 세게 튼다'], answer:1, explain:'컵에 물을 받아 쓰면 흘려보내는 물을 크게 줄일 수 있어요.'},
-      {q:'다 쓴 물을 다시 쓰는 방법으로 알맞은 것은?', choices:['쌀 씻은 물로 화분에 물을 준다','물을 땅에 다 버린다','수도꼭지를 고장 낸 채 둔다'], answer:0, explain:'쌀 씻은 물은 화분이나 청소에 다시 쓸 수 있어요.'}
+      {type:'match', prompt:'목표 카드와 실천 카드를 짝지어요', pairs:[
+        {g:'💧 깨끗한 물', a:'양치할 때 컵에 물 받기'},
+        {g:'🍚 기아 종식', a:'급식 남기지 않기'},
+        {g:'⚡ 재생 에너지', a:'안 쓰는 불 끄기'},
+        {g:'🌊 바다 보전', a:'비닐 대신 다회용기 쓰기'}
+      ]},
+      {type:'ox', q:'양치할 때 수도꼭지를 계속 틀어 두면 물을 아낄 수 있어요.', answer:false,
+       why:'컵에 받아 쓰면 흘려보내는 물이 확 줄어요.'},
+      {type:'choice', q:'샘을 깨끗하게 지키는 행동은 무엇일까요?', options:['쓰레기를 샘에 버려요','주변 쓰레기를 주워요','비누를 샘에 풀어요'], answer:1,
+       why:'주변을 청소하면 물이 깨끗하게 흘러요.'}
     ],
     hard:[
-      {q:'지구의 물 중에서 우리가 마실 수 있는 민물의 비율로 가장 가까운 것은?', choices:['약 3%','약 30%','약 70%','약 97%'], answer:0, explain:'바닷물이 약 97%이고, 그중 마실 수 있는 민물은 3%도 안 돼요. 그래서 물을 아껴야 해요.'},
-      {q:'물 부족을 겪는 지역을 돕는 방법으로 가장 알맞은 것은?', choices:['물을 아껴 쓰고 절약 캠페인에 참여한다','물을 더 많이 써서 경제를 살린다','빗물을 모두 하수도로 보낸다','물을 펌프로 더 퍼 올린다'], answer:0, explain:'내가 아낀 물과 작은 실천이 먼 곳의 물 부족을 줄이는 데 이어져요.'}
+      {type:'urgency', budget:3, q:'코인 3개로는 모두 해결할 수 없어요. 가장 먼저 할 일은?',
+       crises:[{t:'마을 상수도관이 터져 물이 새요', cost:2},{t:'공원에 쓰레기가 쌓였어요', cost:1},{t:'새 꽃밭을 만들고 싶어요', cost:1}],
+       answer:0, why:'새는 물을 먼저 막아야 모두의 식수가 지켜져요.'},
+      {type:'sdg', q:'“모두에게 깨끗한 물과 위생을”은 어느 목표일까요?', options:['SDG 6 깨끗한 물과 위생','SDG 14 바다 생태계','SDG 7 에너지'], answer:0,
+       why:'SDG 6은 모두에게 깨끗한 물과 위생을 약속해요.'}
     ]
   },
   {
     id:'c2', no:2, title:'너무 더워진 여름', friend:'동글이', friendEmoji:'🐻',
     emoji:'☀️', goals:[13,7],
-    story:'동글마을의 여름이 점점 길어지고 있어요. 모두가 에어컨을 함께 켜서 마을 전기가 뚝 끊겼지요. 시원하게 지내면서 지구도 지키려면 어떻게 해야 할까요?',
+    story:'동글마을 여름이 길어졌어요. 모두 에어컨을 함께 켜서 전기가 뚝 끊겼지요!',
     gem:{emoji:'☀️', name:'햇빛 보석'},
     sticker:{emoji:'🐻‍❄️', name:'북극곰', fact:'북극곰은 줄어드는 얼음 위에서 살아요. 지구가 따뜻해질수록 북극곰의 집이 줄어들어요.'},
     easy:[
-      {q:'여름철에 에너지를 아끼는 행동은 무엇일까요?', choices:['안 쓰는 방의 불을 끈다','에어컨을 18도로 계속 켜 둔다','창문을 열고 에어컨을 켠다'], answer:0, explain:'안 쓰는 불을 끄는 작은 습관이 전기를 아껴요.'},
-      {q:'햇빛과 바람으로 만드는 에너지를 무엇이라고 할까요?', choices:['화석 에너지','재생 에너지','숨은 에너지'], answer:1, explain:'태양광과 풍력처럼 다시 생기는 에너지를 재생 에너지라고 해요.'}
+      {type:'match', prompt:'목표 카드와 실천 카드를 짝지어요', pairs:[
+        {g:'☀️ 기후 대응', a:'가까운 곳은 걸어 다니기'},
+        {g:'⚡ 재생 에너지', a:'햇빛·바람으로 전기 만들기'},
+        {g:'🌳 숲 보전', a:'나무 심고 아끼기'},
+        {g:'♻️ 책임 있는 소비', a:'필요한 것만 사기'}
+      ]},
+      {type:'ox', q:'에어컨을 18도로 계속 켜 두면 전기를 아낄 수 있어요.', answer:false,
+       why:'26도에 맞추고 선풍기를 함께 쓰면 전기를 크게 줄여요.'},
+      {type:'choice', q:'전기를 아끼는 행동은 무엇일까요?', options:['안 쓰는 방 불 끄기','창문 열고 에어컨 켜기','모든 가전 24시간 켜기'], answer:0,
+       why:'안 쓰는 불을 끄는 작은 습관이 전기를 아껴요.'}
     ],
     hard:[
-      {q:'지구온난화의 주된 원인은 무엇일까요?', choices:['온실가스를 많이 내보내는 화석연료 사용','나무를 심는 것','비가 많이 오는 것','바람이 많이 부는 것'], answer:0, explain:'석탄·기름 같은 화석연료를 태울 때 나오는 온실가스가 지구를 덥히고 있어요.'},
-      {q:'에너지 전환으로 가장 알맞은 것은?', choices:['석탄 발전소를 더 짓는다','태양광·풍력 같은 재생 에너지로 바꾼다','전기를 아무 때나 쓴다','모든 가전을 24시간 켜 둔다'], answer:1, explain:'재생 에너지로 바꾸는 것이 지구를 식히는 가장 큰 방법이에요.'}
+      {type:'tradeoff', budget:2, q:'남은 코인 2개. 가장 현명한 선택은?',
+       options:[{t:'마을 정원수를 모두 새로 심기', cost:3},{t:'학교 옥상에 햇빛 발전판 설치', cost:2},{t:'에어컨 10대 더 사기', cost:2}],
+       answer:1, why:'재생 에너지는 전기를 계속 아껴 주는 오래가는 투자예요.'},
+      {type:'sdg', q:'“지구온난화에 맞서기”는 어느 목표일까요?', options:['SDG 13 기후변화 대응','SDG 4 양질의 교육','SDG 8 일자리'], answer:0,
+       why:'SDG 13은 기후변화에 맞서는 약속이에요.'}
     ]
   },
   {
     id:'c3', no:3, title:'바다거북의 눈물', friend:'코코', friendEmoji:'🐤',
     emoji:'🌊', goals:[14,12],
-    story:'코코가 바닷가에서 헤엄치는 바다거북을 만났어요. 그런데 거북이 코에 빨대가 끼어 있네요! 바다를 깨끗하게 지키려면 어떻게 해야 할까요?',
+    story:'코코가 바닷가에서 빨대가 낀 바다거북을 만났어요!',
     gem:{emoji:'🌊', name:'바다빛 보석'},
     sticker:{emoji:'🐢', name:'바다거북', fact:'바다거북은 비닐봉지를 해파리로 착각해 먹어요. 비닐을 줄이면 거북이를 살릴 수 있어요.'},
     easy:[
-      {q:'바다를 지키는 행동은 무엇일까요?', choices:['빨대 대신 텀블러와 다회용기를 쓴다','쓰레기를 바다에 버린다','비닐봉지를 더 많이 쓴다'], answer:0, explain:'한 번 쓰고 버리는 물건을 줄이면 바다로 흘러가는 쓰레기도 줄어요.'},
-      {q:'플라스틱을 줄이는 방법은 무엇일까요?', choices:['일회용 컵을 매일 쓴다','필요한 것만 사고 오래 쓴다','새 물건을 자주 산다'], answer:1, explain:'필요한 만큼만 사고 오래 쓰는 것이 가장 좋은 플라스틱 줄이기예요.'}
+      {type:'match', prompt:'목표 카드와 실천 카드를 짝지어요', pairs:[
+        {g:'🌊 바다 생태계', a:'비닐봉지 대신 장바구니'},
+        {g:'♻️ 책임 있는 소비', a:'한 번 쓰고 버리는 것 줄이기'},
+        {g:'🦅 육상 생태계', a:'숲과 바닷새 보호하기'},
+        {g:'🤝 지구촌 협력', a:'친구와 함께 해변 정화 활동'}
+      ]},
+      {type:'ox', q:'바다거북이는 투명 비닐봉지를 해파리로 착각해 먹어요.', answer:true,
+       why:'물속에서 비닐은 해파리처럼 보여요.'},
+      {type:'choice', q:'바다를 지키는 행동은 무엇일까요?', options:['빨대 많은 음료 사기','다회용기와 텀블러 쓰기','쓰레기를 바다에 버리기'], answer:1,
+       why:'한 번 쓰고 버리는 물건을 줄이면 바다로 가는 쓰레기도 줄어요.'}
     ],
     hard:[
-      {q:'플라스틱이 바다에서 잘게 부서져 생긴 것은 무엇일까요?', choices:['미세플라스틱','산호초','해조류','플라스틱 섬'], answer:0, explain:'5mm보다 작은 미세플라스틱은 물고기 몸속까지 들어가요.'},
-      {q:'‘책임 있는 소비’에 해당하는 것은?', choices:['유행이라 옷을 자주 버리고 산다','음식과 물건을 필요한 만큼만 사고 다시 쓴다','포장재를 두 겹으로 요구한다','한 번 쓰고 버리는 물건만 산다'], answer:1, explain:'필요한 만큼 사고 다시 쓰는 소비가 지구와 바다를 지켜요.'}
+      {type:'urgency', budget:3, q:'바닷가에 쓰레기가 밀려와요. 코인 3개, 가장 먼저 할 일은?',
+       crises:[{t:'하천에서 바다로 흐르는 쓰레기 차단망 설치', cost:2},{t:'해변에 조형물 세우기', cost:1},{t:'기념품 가게 늘리기', cost:1}],
+       answer:0, why:'바다로 들어오는 쓰레기를 먼저 막아야 근본적으로 줄어요.'},
+      {type:'sdg', q:'“바다 생태계를 보전한다”는 어느 목표일까요?', options:['SDG 14 해양생태계 보전','SDG 15 육상생태계 보전','SDG 2 기아 종식'], answer:0,
+       why:'SDG 14가 바다와 해양 생물을 지키는 약속이에요.'}
     ]
   },
   {
     id:'c4', no:4, title:'텅 빈 급식실', friend:'다람이', friendEmoji:'🐿️',
     emoji:'🍎', goals:[2,1,10],
-    story:'학교 급식실에 남아 버려지는 음식이 많아요. 그런데 끼니를 거르는 친구도 있지요. 모두가 배부르고 음식도 아끼려면 어떻게 해야 할까요?',
+    story:'급식실에 남는 음식이 많아요. 그런데 끼니를 거르는 친구도 있지요.',
     gem:{emoji:'🍎', name:'나눔 보석'},
     sticker:{emoji:'🐿️', name:'다람쥐', fact:'다람쥐는 도토리를 숨겨 두고 겨울을 나요. 숲이 있어야 먹이를 구할 수 있어요.'},
     easy:[
-      {q:'음식물 쓰레기를 줄이는 방법은 무엇일까요?', choices:['먹을 만큼만 덜어 먹는다','안 먹을 음식도 많이 담는다','남긴 음식을 그냥 버린다'], answer:0, explain:'먹을 만큼만 덜어 먹으면 버리는 음식이 줄어요.'},
-      {q:'남은 음식을 나누는 좋은 방법은 무엇일까요?', choices:['친구와 나누어 먹는다','몰래 버린다','냉장고에 썩힌다'], answer:0, explain:'남은 음식은 필요한 친구와 나누면 음식도 마음도 따뜻해져요.'}
+      {type:'match', prompt:'목표 카드와 실천 카드를 짝지어요', pairs:[
+        {g:'🍚 기아 종식', a:'먹을 만큼만 덜기'},
+        {g:'🥗 건강과 웰빙', a:'채소 골고루 먹기'},
+        {g:'🤝 불평등 감소', a:'남은 음식 필요한 친구와 나누기'},
+        {g:'♻️ 책임 있는 소비', a:'음식물 쓰레기 줄이기'}
+      ]},
+      {type:'ox', q:'달걀껍데기는 음식물 쓰레기예요.', answer:false,
+       why:'달걀껍데기는 딱딱해서 일반 쓰레기로 버려요.'},
+      {type:'choice', q:'음식물 쓰레기를 줄이는 방법은 무엇일까요?', options:['먹을 만큼만 덜어 먹기','안 먹을 것도 많이 담기','남긴 음식 몰래 버리기'], answer:0,
+       why:'먹을 만큼만 덜면 버리는 음식이 확 줄어요.'}
     ],
     hard:[
-      {q:'세계에서 굶주리는 사람을 줄이는 데 가장 도움이 되는 것은?', choices:['음식물 쓰레기를 줄이고 남은 음식을 나눈다','식량을 더 사서 버린다','곡물을 모두 사료로 쓴다','남은 음식을 모두 버린다'], answer:0, explain:'버려지는 음식을 줄이는 것만으로도 많은 사람에게 음식이 돌아갈 수 있어요.'},
-      {q:'‘불평등 감소’와 관련 있는 행동은 무엇일까요?', choices:['도움이 필요한 친구를 위해 함께 모금하고 나눈다','나만 좋은 것만 챙긴다','친구를 놀린다','다른 친구를 따돌린다'], answer:0, explain:'작은 나눔과 배려가 모두에게 공평한 세상을 만들어요.'}
+      {type:'tradeoff', budget:3, q:'남은 코인 3개. 가장 효과가 큰 선택은?',
+       options:[{t:'남은 음식 나눔 냉장고 설치', cost:3},{t:'급식실 벽에 그림 그리기', cost:2},{t:'일회용 젓가락 더 사기', cost:1}],
+       answer:0, why:'남은 음식을 필요한 사람에게 바로 잇는 것이 가장 큰 효과예요.'},
+      {type:'sdg', q:'“모두가 배부르게”는 어느 목표일까요?', options:['SDG 2 기아 종식','SDG 9 산업·혁신','SDG 5 성평등'], answer:0,
+       why:'SDG 2는 굶주림을 끝내는 약속이에요.'}
     ]
   },
   {
     id:'c5', no:5, title:'사라지는 숲', friend:'여우', friendEmoji:'🦊',
     emoji:'🌳', goals:[15,11],
-    story:'동글숲 한쪽이 새 건물을 짓느라 사라지고 있어요. 동물 친구들의 집이 줄어들고 있지요. 마을도 발전하고 숲도 지키려면 어떻게 해야 할까요?',
+    story:'동글숲 한쪽이 건물을 짓느라 사라지고 있어요. 동물 친구들의 집이 줄고 있지요.',
     gem:{emoji:'🌿', name:'숲빛 보석'},
     sticker:{emoji:'🦊', name:'여우', fact:'여우는 숲과 마을 사이를 오가며 살아요. 숲과 사람이 함께 살 공간이 필요해요.'},
     easy:[
-      {q:'숲을 지키는 행동은 무엇일까요?', choices:['나무를 심고 함부로 자르지 않는다','나무를 모두 베어 낸다','숲에 쓰레기를 버린다'], answer:0, explain:'나무를 심고 아끼는 것이 동물 친구들의 집을 지키는 일이에요.'},
-      {q:'살기 좋은 마을을 만드는 방법은 무엇일까요?', choices:['공원과 나무를 함께 만든다','자동차만 늘린다','쓰레기를 길에 버린다'], answer:0, explain:'사람과 자연이 함께 쉴 수 있는 공간이 좋은 마을을 만들어요.'}
+      {type:'match', prompt:'목표 카드와 실천 카드를 짝지어요', pairs:[
+        {g:'🌳 숲 보전', a:'나무 심고 함부로 베지 않기'},
+        {g:'🏙️ 지속가능한 도시', a:'걷기 좋은 공원 만들기'},
+        {g:'🐿️ 생물다양성', a:'동물의 집 지켜 주기'},
+        {g:'💨 깨끗한 공기', a:'가까운 곳은 대중교통 이용'}
+      ]},
+      {type:'ox', q:'나무를 심으면 동물 친구들의 집이 늘어나요.', answer:true,
+       why:'숲은 동물에게 집이자 먹이터예요.'},
+      {type:'choice', q:'숲을 지키는 행동은 무엇일까요?', options:['나무를 모두 베기','쓰레기를 숲에 버리기','나무를 심고 아끼기'], answer:2,
+       why:'심고 아끼는 것이 동물 친구들의 집을 지키는 일이에요.'}
     ],
     hard:[
-      {q:'생물다양성이 줄어드는 가장 큰 이유는 무엇일까요?', choices:['서식지 파괴와 오염','비가 오는 것','나무를 심는 것','도시를 넓히는 것'], answer:0, explain:'동물과 식물이 살 곳이 사라지고 오염되면 생물다양성도 줄어요.'},
-      {q:'지속가능한 도시의 예로 알맞은 것은?', choices:['걷고 타기 좋은 대중교통과 녹지가 있는 도시','모든 땅을 주차장으로 만든 도시','쓰레기를 태워 없애는 도시','강을 콘크리트로 덮는 도시'], answer:0, explain:'사람과 자연이 함께 살아가는 도시가 지속가능한 도시예요.'}
+      {type:'urgency', budget:3, q:'도로가 생겨 동물이 다쳐요. 코인 3개, 가장 먼저 할 일은?',
+       crises:[{t:'동물 이동 통로 만들기', cost:2},{t:'주차장 더 넓히기', cost:2},{t:'광고판 세우기', cost:1}],
+       answer:0, why:'서식지가 끊기면 동물이 길을 건너 다치기 쉬워요.'},
+      {type:'sdg', q:'“지속가능한 도시와 공동체”는 어느 목표일까요?', options:['SDG 11 지속가능한 도시','SDG 3 건강과 웰빙','SDG 12 책임 있는 소비'], answer:0,
+       why:'SDG 11은 사람과 자연이 함께 사는 도시를 약속해요.'}
     ]
   },
   {
     id:'c6', no:6, title:'책이 없는 학교', friend:'올빼미', friendEmoji:'🦉',
     emoji:'📚', goals:[4,16],
-    story:'동글마을 학교에는 책이 모자라서 친구들이 함께 읽을 수가 없어요. 서로 다른 생각 때문에 다투기도 했지요. 모두가 배우고 사이좋게 지내려면 어떻게 해야 할까요?',
+    story:'동글마을 학교에는 책이 모자라 친구들이 함께 읽을 수가 없어요.',
     gem:{emoji:'⭐', name:'별빛 보석'},
     sticker:{emoji:'🦉', name:'올빼미', fact:'올빼미는 조용히 주변을 살피는 새예요. 친구의 이야기를 잘 들어 주는 것도 평화의 시작이에요.'},
     easy:[
-      {q:'모두가 배울 수 있게 하는 방법은 무엇일까요?', choices:['읽은 책을 나누고 함께 공부한다','혼자만 책을 갖는다','친구를 무시한다'], answer:0, explain:'책과 지식을 나누면 모두가 함께 배울 수 있어요.'},
-      {q:'친구와 사이좋게 지내는 방법은 무엇일까요?', choices:['서로 이야기를 듣고 존중한다','큰 소리로 이긴다','무시한다'], answer:0, explain:'서로의 이야기를 듣는 것이 사이좋게 지내는 첫걸음이에요.'}
+      {type:'match', prompt:'목표 카드와 실천 카드를 짝지어요', pairs:[
+        {g:'📚 양질의 교육', a:'읽은 책 친구와 나누기'},
+        {g:'🕊️ 평화', a:'다른 생각 존중하기'},
+        {g:'🤝 협력', a:'친구와 함께 공부하기'},
+        {g:'⚖️ 평등', a:'누구나 배울 권리 지키기'}
+      ]},
+      {type:'ox', q:'책을 혼자만 갖고 있으면 모두가 더 많이 배울 수 있어요.', answer:false,
+       why:'책과 지식을 나눌수록 모두가 함께 배워요.'},
+      {type:'choice', q:'친구와 사이좋게 지내는 방법은 무엇일까요?', options:['큰 소리로 이기기','서로 이야기 듣고 존중하기','친구 무시하기'], answer:1,
+       why:'서로의 이야기를 듣는 것이 사이좋게 지내는 첫걸음이에요.'}
     ],
     hard:[
-      {q:'교육에서 ‘양질’이 뜻하는 것은 무엇일까요?', choices:['누구나 공평하게 배우고 생각하는 힘을 기르는 교육','시험만 잘 보는 교육','비싼 학원만 다니는 교육','돈이 많은 사람만 배우는 교육'], answer:0, explain:'양질의 교육은 모든 아이가 공평하게 배우고 스스로 생각하는 힘을 기르는 교육이에요.'},
-      {q:'평화를 만드는 태도는 무엇일까요?', choices:['다름을 인정하고 대화로 해결한다','힘으로 누른다','소문을 퍼뜨린다','편을 갈라 싸운다'], answer:0, explain:'다름을 인정하고 대화하는 것이 평화를 만드는 가장 좋은 방법이에요.'}
+      {type:'tradeoff', budget:3, q:'“책이 모자라요.” 코인 3개로 가장 시급한 선택은?',
+       options:[{t:'도서관에 책 100권 채우기', cost:2},{t:'운동장에 조명 달기', cost:3},{t:'교실에 게임기 두기', cost:2}],
+       answer:0, why:'지금의 문제는 책이에요. 가장 필요한 곳에 먼저 써요.'},
+      {type:'sdg', q:'“모두에게 양질의 교육을”은 어느 목표일까요?', options:['SDG 4 양질의 교육','SDG 6 깨끗한 물','SDG 16 평화·정의'], answer:0,
+       why:'SDG 4는 모든 아이가 공평하게 배우는 약속이에요.'}
     ]
   },
   {
     id:'c7', no:7, title:'모두의 약속', friend:'동글이·새싹이·코코', friendEmoji:'🌍',
     emoji:'🌍', goals:[5,8,9,17],
-    story:'동글마을 친구들이 모두 모였어요. 물, 기후, 바다, 음식, 숲, 교육이 모두 연결되어 있다는 걸 알았지요. 이제 지구를 지키는 약속을 함께 만들어 볼까요?',
+    story:'동글마을 친구들이 모두 모였어요. 이제 지구와의 약속을 만들어 볼까요?',
     gem:{emoji:'🌈', name:'무지개 보석'},
     sticker:{emoji:'🐋', name:'고래', fact:'고래는 넓은 바다를 여행하며 바닷속 영양분을 퍼뜨려요. 바다가 건강해야 고래도 우리도 건강해요.'},
     easy:[
-      {q:'모두가 함께 지구를 지키려면 어떻게 해야 할까요?', choices:['친구·이웃·다른 나라와 함께 힘을 모은다','혼자만 잘한다','남에게 미룬다'], answer:0, explain:'지구를 지키는 일은 혼자보다 함께할 때 훨씬 커져요.'},
-      {q:'성별에 상관없이 함께하는 태도는 무엇일까요?', choices:['하고 싶은 일을 성별과 상관없이 응원한다','남자·여자 역할을 정해 둔다','특정 성별은 참여시키지 않는다'], answer:0, explain:'모두가 좋아하는 일을 성별과 상관없이 할 수 있어야 해요.'}
+      {type:'match', prompt:'목표 카드와 실천 카드를 짝지어요', pairs:[
+        {g:'🌍 지구촌 협력', a:'다른 나라와 기술 나누기'},
+        {g:'👫 성평등', a:'성별 상관없이 응원하기'},
+        {g:'💼 양질의 일자리', a:'안전하게 일하고 공정한 대가'},
+        {g:'🚀 산업과 혁신', a:'새로운 친환경 기술 만들기'}
+      ]},
+      {type:'ox', q:'지구를 지키는 일은 혼자만 잘하면 충분해요.', answer:false,
+       why:'친구·이웃·다른 나라와 함께할 때 훨씬 커져요.'},
+      {type:'choice', q:'모두 함께 지구를 지키려면 어떻게 해야 할까요?', options:['남에게 미루기','친구·이웃과 힘 모으기','혼자만 잘하기'], answer:1,
+       why:'지구를 지키는 일은 함께할 때 훨씬 커져요.'}
     ],
     hard:[
-      {q:'SDG 17 ‘지구촌 협력’의 예로 알맞은 것은?', choices:['나라끼리 기술과 자원을 나누고 함께 목표를 이룬다','혼자만 이익을 챙긴다','국경을 닫는다','다른 나라와 교류하지 않는다'], answer:0, explain:'나라와 나라, 사람과 사람이 힘을 모을 때 지구촌 문제를 풀 수 있어요.'},
-      {q:'‘양질의 일자리’란 무엇일까요?', choices:['안전하고 공정한 대가를 받는 일','아무리 힘들어도 임금이 없는 일','아주 잠깐만 하는 일','임금을 주지 않는 일'], answer:0, explain:'안전하게 일하고 공정한 대가를 받는 것이 양질의 일자리예요.'}
+      {type:'urgency', budget:3, q:'이웃 마을이 가뭄이에요. 코인 3개, 가장 먼저 할 일은?',
+       crises:[{t:'가뭄 지역에 식수와 물탱크 지원', cost:2},{t:'마을 상징 조형물 세우기', cost:2},{t:'SNS 광고하기', cost:1}],
+       answer:0, why:'사람이 먼저예요. 물이 없으면 다른 일을 할 수 없어요.'},
+      {type:'sdg', q:'“지구촌 협력”은 어느 목표일까요?', options:['SDG 17 지구촌 협력','SDG 1 빈곤 종식','SDG 10 불평등 감소'], answer:0,
+       why:'SDG 17은 나라와 사람이 힘을 모으는 약속이에요.'}
     ]
+  }
+];
+
+/* =========================================================
+   💡 분리배출 방법 알기 — 도감 콘텐츠
+   ========================================================= */
+const GUIDE_SECTIONS = [
+  {
+    id:'paper', emoji:'📄', title:'종이류', tag:'신문 · 책 · 상자',
+    tone:'paper',
+    lead:'종이는 물에 풀어 섬유만 건져 다시 종이로 만들어요. 그래서 <b>물에 풀리지 않는 것</b>이 섞이면 재생지가 망가져요.',
+    steps:[
+      '테이프·송장·스프링·비닐 커버를 먼저 떼어요.',
+      '반듯하게 펴서 끈으로 묶거나 큰 종이에 끼워 넣어요.',
+      '비 오는 날은 젖지 않게 실내에 잠시 두고 맑은 날 내놓아요.',
+      '작은 종이는 상자 안에 모아 두면 흩날리지 않아요.'
+    ],
+    no:[
+      {n:'영수증(감열지)', to:'일반', why:'화학 코팅이 있어 물에 풀리지 않아요.'},
+      {n:'기름 묻은 피자박스', to:'일반', why:'기름은 물에 풀리지 않아 재생지에 얼룩이 남아요.'},
+      {n:'코팅 종이컵', to:'일반', why:'안쪽 비닐 코팅이 종이 섬유와 분리되지 않아요.'},
+      {n:'비닐 코팅 포장지', to:'일반', why:'비닐층이 펄프에 섞여 재생지를 망가뜨려요.'},
+      {n:'부직포', to:'일반', why:'부직포는 섬유를 열로 붙인 천이라 종이가 아니에요.'}
+    ],
+    tip:'기름이 밴 피자박스는 <b>깨끗한 뚜껑만</b> 찢어 종이류로, 기름진 부분은 일반으로!'
+  },
+  {
+    id:'carton', emoji:'🥛', title:'우유팩 · 멸균팩', tag:'왜 따로 버려야 할까?',
+    tone:'core',
+    lead:'우유팩과 멸균팩은 <b>겉모습만 종이</b>예요. 일반 종이와 함께 버리면 오히려 재활용을 망치는 주범이 돼요.',
+    html:`
+      <div class="g-core">
+        <p class="g-core-title">🔍 속을 들여다보면</p>
+        <div class="layer-stack">
+          <div class="layer l-paper">종이 (펄프)</div>
+          <div class="layer l-pe">비닐 (PE 코팅)</div>
+          <div class="layer l-alu">은박 (알루미늄)</div>
+        </div>
+        <div class="layer-note">
+          <span class="ln-item"><b>우유팩</b> = 종이 + 양면 비닐 코팅 (비닐 옷을 입은 종이)</span>
+          <span class="ln-item"><b>멸균팩</b> = 종이 + 비닐 + 은박, 6겹 샌드위치 (두유·주스팩)</span>
+        </div>
+      </div>
+      <p class="g-h">① 재질이 일반 종이와 달라요</p>
+      <p class="g-p">일반 종이는 <b>단일 펄프</b>지만, 우유팩은 비닐 코팅, 멸균팩은 비닐과 알루미늄 포일까지 여러 겹이에요. 그래서 같은 종이 수거함에 넣으면 안 돼요.</p>
+      <p class="g-h">② 일반 종이에 섞이면 이렇게 돼요</p>
+      <ol class="g-flow">
+        <li>종이 수거함에 우유팩이 섞여 들어가요</li>
+        <li>제지 공장이 물에 풀어 섬유를 건져요 (해리 과정)</li>
+        <li>비닐·은박은 <b>물에 풀리지 않아</b> 찌꺼기로 남아요</li>
+        <li>펄프에 섞인 찌꺼기가 <b>재생지 품질을 떨어뜨리고</b> 기계를 막아 고장을 내요</li>
+        <li>결국 그 종이는 <b>재활용이 안 되고</b> 버려져요</li>
+      </ol>
+      <p class="g-h">③ 따로 모으면 이렇게 바뀌어요</p>
+      <p class="g-p">비우고 헹구어 펼쳐 말린 뒤 <b>종이팩 전용 수거함(주민센터·아파트)</b>에 모으면, 고급 화장지·키친타월을 만드는 <b>100% 천연 펄프</b>로 다시 태어나요.</p>
+      <p class="g-h">④ 우유팩과 멸균팩도 나눠 주세요</p>
+      <p class="g-p">우유팩은 <b>흰 속</b>, 멸균팩은 <b>은박 속</b>이 보여요. 가능하면 두 종류를 따로 묶어 내놓으면 더 잘 재활용돼요.</p>
+      <ol class="g-steps">
+        <li><b>비우기</b> — 남은 음료를 다 버려요</li>
+        <li><b>헹구기</b> — 물로 한 번 헹궈요</li>
+        <li><b>펼쳐 말리기</b> — 가위로 펼쳐 바짝 말려요</li>
+        <li><b>전용함에</b> — 종이 수거함이 아니라 종이팩 전용함에!</li>
+      </ol>
+      <div class="g-tip"><b>빨대·뚜껑은 빼 주세요.</b> 빨대는 일반 쓰레기, 플라스틱 뚜껑은 플라스틱으로!</div>`
+  },
+  {
+    id:'pet', emoji:'🧴', title:'플라스틱 · 투명 페트병', tag:'비우고 · 헹구고 · 라벨 떼고',
+    tone:'pet',
+    lead:'투명 페트병은 <b>다시 페트병으로</b> 재활용되는 특별한 재질이에요. 그래서 다른 플라스틱과 섞지 않고 따로 모아요.',
+    steps:[
+      '비우기 — 남은 음료를 다 버려요',
+      '헹구기 — 물로 헹궈요',
+      '라벨 떼기 — 라벨과 접착제를 제거해요',
+      '찌그러뜨려 뚜껑 닫기 — 부피를 줄이고 뚜껑을 닫아요'
+    ],
+    no:[
+      {n:'칫솔', to:'일반', why:'손잡이와 솔이 붙은 복합재질이에요.'},
+      {n:'치약 튜브', to:'일반', why:'플라스틱과 알루미늄이 겹겹이 붙어 있어요.'},
+      {n:'고무장갑·실리콘', to:'일반', why:'고무·실리콘은 플라스틱과 함께 녹지 않아요.'},
+      {n:'장난감', to:'일반', why:'여러 재질과 도색으로 재활용이 어려워요.'},
+      {n:'유색·불투명 페트병', to:'플라스틱', why:'투명 페트병과 섞이면 재생 원료 품질이 떨어져요.'}
+    ],
+    tip:'유색 페트병은 투명 페트병과 <b>따로</b> 모아 일반 플라스틱으로 내놓아요.'
+  },
+  {
+    id:'glass', emoji:'🍾', title:'캔 · 유리병', tag:'비우고 · 헹구고 · 뚜껑 분리',
+    tone:'can',
+    lead:'캔은 금속, 유리병은 유리. 둘 다 <b>같은 재질끼리</b> 모여야 다시 태어나요. 뚜껑은 재질에 따라 따로 빼요.',
+    steps:[
+      '캔 — 비우고 헹군 뒤 가볍게 눌러요.',
+      '부탄가스 — 가스를 완전히 빼고 내놓아요.',
+      '유리병 — 비우고 헹궈요.',
+      '뚜껑 분리 — 철은 캔류, 플라스틱은 플라스틱으로.'
+    ],
+    no:[
+      {n:'깨진 유리·거울', to:'일반', why:'녹는 성분이 달라 유리병 재생이 안 돼요.'},
+      {n:'도자기', to:'일반', why:'훨씬 높은 온도에서 구워 섞이면 흠이 생겨요.'},
+      {n:'내열유리', to:'일반', why:'녹는 온도가 달라 재생 유리가 깨져요.'},
+      {n:'전구·형광등', to:'수거함', why:'수은이 들어 있어 전용 수거함으로 가야 해요.'}
+    ],
+    tip:'깨진 유리·거울·도자기는 <b>신문지에 싸서</b> 불연성 마대나 종량제 봉투에 넣어요. 다치지 않게!'
+  },
+  {
+    id:'vinyl', emoji:'🧊', title:'스티로폼 · 비닐', tag:'깨끗한 것만 재활용',
+    tone:'mint',
+    lead:'스티로폼과 비닐은 <b>깨끗하고 물기 없을 때만</b> 재활용돼요. 색이 있거나 음식물이 묻으면 일반 쓰레기예요.',
+    steps:[
+      '흰 스티로폼 — 라벨·테이프를 떼고 깨끗한 것만 플라스틱으로.',
+      '색깔·코팅 스티로폼 — 컵라면 용기처럼 코팅된 것은 일반으로.',
+      '비닐 — 내용물을 비우고 씻어 말려요.',
+      '봉투 안에 봉투를 넣어 한데 묶어요.'
+    ],
+    no:[
+      {n:'컵라면 용기(색·코팅)', to:'일반', why:'색과 코팅 때문에 재활용이 안 돼요.'},
+      {n:'음식물 묻은 비닐', to:'일반', why:'이물질은 재생 원료를 오염시켜요.'},
+      {n:'과자 봉지', to:'일반', why:'은박과 비닐이 붙어 있어요.'}
+    ],
+    tip:'비닐은 <b>바람에 날리지 않게</b> 묶어서 내놓아요. 바다로 흘러가면 거북이가 먹이가 돼요.'
+  },
+  {
+    id:'trap', emoji:'⚠️', title:'헷갈리는 함정', tag:'건전지 · 아이스팩 · 음식물',
+    tone:'lemon',
+    lead:'모양은 비슷해도 재질이 다르면 통이 달라져요. 시험에 자주 나오는 함정을 모았어요.',
+    table:[
+      {n:'건전지 · 보조배터리 · 형광등', to:'수거함', why:'유해물질·불 위험 → 주민센터·아파트 전용 수거함'},
+      {n:'물 아이스팩', to:'플라스틱', why:'물은 하수구에, 비닐은 말려서 비닐류로'},
+      {n:'젤 아이스팩', to:'일반', why:'젤은 재활용도, 하수구도 안 돼요'},
+      {n:'달걀껍데기', to:'일반', why:'딱딱해서 사료·퇴비로 쓰기 어려워요'},
+      {n:'닭뼈 · 생선뼈', to:'일반', why:'잘 부서지지 않아 처리 시설에 무리가 가요'},
+      {n:'양파 · 마늘 · 파 껍질', to:'일반', why:'질겨서 음식물로 처리되지 않아요'},
+      {n:'커피 찌꺼기', to:'일반', why:'수분·염분·카페인 때문에 음식물이 아니에요'},
+      {n:'영수증(감열지)', to:'일반', why:'화학 코팅이 있어 재생지를 오염시켜요'},
+      {n:'깨진 거울 · 도자기 · 내열유리', to:'일반', why:'유리병과 녹는 온도·성분이 달라요'},
+      {n:'치약 튜브 · 칫솔 · 고무장갑', to:'일반', why:'여러 재질이 붙어 있어 분리할 수 없어요'}
+    ],
+    tip:'헷갈리면 <b>“이것이 한 가지 재질인가?”</b>를 물어 보세요. 여러 재질이 붙어 있으면 대부분 일반 쓰레기예요.'
   }
 ];
 
@@ -874,7 +1518,7 @@ const ART = {
     name: db.get('name', ''),
     muted: db.get('muted', false),
     g1: { stickers: savedG1.stickers || [], stars: savedG1.stars || {}, best: savedG1.best || { score: 0, maxCombo: 0 } },
-    g2: { done: savedG2.done || [], stickers: savedG2.stickers || [], best: savedG2.best || { score: 0 } },
+    g2: { done: savedG2.done || [], stickers: savedG2.stickers || [], best: savedG2.best || { score: 0 }, board: savedG2.board || [] },
     cards: db.get('cards', {})
   };
   const saveG1 = () => db.set('g1', state.g1);
@@ -937,10 +1581,32 @@ const ART = {
     window.scrollTo(0, 0);
   }
   function goHome() {
-    stopG1(); G2.active = false;
+    stopG1(); stopTimer(); G2.active = false;
     show('home'); updateHome();
   }
   $('#brandHome').addEventListener('click', () => { SFX.click(); goHome(); });
+
+  /* 상단 헤더의 '🏠 메인으로' — 어느 화면에서든 항상 보이고, 게임 중에는 진행 상황을 확인한다 */
+  $('#navHome').addEventListener('click', () => {
+    SFX.click();
+    if (!$('#screen-recycle').hidden && G1.running) {
+      confirmSheet({
+        title: '잠깐 쉬어 갈까요?',
+        text: '지금까지 모은 보물 스티커는 보물함에 저장돼요. 스테이지는 처음부터 다시 시작해요.',
+        ok: '메인으로', cancel: '계속하기', onOk: goHome
+      });
+      return;
+    }
+    if (!$('#screen-sdgs').hidden && G2.active) {
+      confirmSheet({
+        title: '보물찾기를 잠깐 멈출까요?',
+        text: '완료한 챕터의 보석과 스티커는 보물함에 저장돼요. 지금 챕터는 처음부터 다시 시작해요.',
+        ok: '메인으로', cancel: '계속하기', onOk: goHome
+      });
+      return;
+    }
+    goHome();
+  });
 
   /* ---------------- 홈 ---------------- */
   const boxCount = $('#boxCount');
@@ -972,8 +1638,11 @@ const ART = {
   /* ---------------- 모달 ---------------- */
   const modal = $('#modal'), modalCard = $('#modalCard'), modalScrim = $('#modalScrim');
   let dismissible = true;
+  let modalOnClose = null;
   function openModal(html, opts = {}) {
     dismissible = opts.dismissible !== false;
+    modalOnClose = typeof opts.onClose === 'function' ? opts.onClose : null;
+    modalCard.classList.toggle('wide', !!opts.wide);
     modalCard.innerHTML = html;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -982,7 +1651,10 @@ const ART = {
   function closeModal() {
     modal.hidden = true;
     modalCard.innerHTML = '';
+    modalCard.classList.remove('wide');
     document.body.style.overflow = '';
+    const fn = modalOnClose; modalOnClose = null;
+    if (fn) fn();
   }
   modalScrim.addEventListener('click', () => { if (dismissible) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden && dismissible) closeModal(); });
@@ -1037,22 +1709,102 @@ const ART = {
     setTimeout(() => s.remove(), 950);
   }
 
+  /* =========================================================
+     💡 분리배출 방법 알기 (도감 + 게임 중 힌트)
+     ========================================================= */
+  const BIN_TO_SECTION = { paper: 'paper', carton: 'carton', plastic: 'pet', can: 'glass', general: 'trap', food: 'trap', special: 'trap' };
+
+  function guideHtml(activeId, compact) {
+    const nav = GUIDE_SECTIONS.map(s =>
+      `<button class="gnav${s.id === activeId ? ' on' : ''}" data-goto="${s.id}"><span>${s.emoji}</span>${s.title}</button>`
+    ).join('');
+    /* 게임 중 힌트로 열면 지금 문제와 같은 갈래를 맨 앞에 보여 준다 */
+    const ordered = activeId
+      ? [GUIDE_SECTIONS.find(s => s.id === activeId), ...GUIDE_SECTIONS.filter(s => s.id !== activeId)].filter(Boolean)
+      : GUIDE_SECTIONS;
+    const secs = ordered.map(s => {
+      let body = '';
+      if (s.html) body += s.html;
+      if (s.steps) body += `<p class="g-h">✅ 이렇게 버려요</p><ol class="g-steps">${s.steps.map(t => `<li>${t}</li>`).join('')}</ol>`;
+      if (s.no) body += `<p class="g-h">🙅 ${s.title}로 버리면 안 되는 것</p><ul class="g-no">${s.no.map(o =>
+        `<li><b>${o.n}</b><span class="g-to">${o.to}</span><small>${o.why}</small></li>`).join('')}</ul>`;
+      if (s.table) body += `<div class="g-table">${s.table.map(o =>
+        `<div class="gr"><b>${o.n}</b><span class="g-to">${o.to}</span><small>${o.why}</small></div>`).join('')}</div>`;
+      if (s.tip) body += `<div class="g-tip">${s.tip}</div>`;
+      return `<section class="gsec tone-${s.tone}" id="gsec-${s.id}">
+        <div class="gsec-head"><span class="gsec-emoji">${s.emoji}</span>
+          <div><h3>${s.title}</h3><span class="g-tag">${s.tag}</span></div></div>
+        <p class="g-lead">${s.lead}</p>${body}</section>`;
+    }).join('');
+    const hero = compact ? '' : `<div class="g-hero">
+        <p class="g-hero-eyebrow">동글마을 분리배출 도감</p>
+        <p class="g-hero-title">💡 분리배출 방법 알기</p>
+        <p class="g-hero-sub">비우고 · 헹구고 · 라벨 떼고 · 재질별로!</p>
+        <div class="g-quick"><span>📄 종이</span><span>🥛 종이팩</span><span>🧴 플라스틱</span><span>🍾 캔·유리</span><span>🗑️ 일반</span></div>
+      </div>`;
+    return `${hero}<div class="guide-nav" id="guideNav">${nav}</div>
+      ${secs}
+      <p class="g-foot">우리 동네 배출 기준은 지자체 안내를 한 번 더 확인해요 🌿</p>`;
+  }
+
+  function wireGuideNav(root) {
+    const nav = root.querySelector('#guideNav');
+    root.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+      SFX.click();
+      const el = root.querySelector('#gsec-' + b.dataset.goto);
+      root.querySelectorAll('[data-goto]').forEach(x => x.classList.toggle('on', x === b));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+    if (!nav || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const id = en.target.id.replace('gsec-', '');
+        root.querySelectorAll('[data-goto]').forEach(x => x.classList.toggle('on', x.dataset.goto === id));
+      });
+    }, { rootMargin: '-64px 0px -70% 0px', threshold: 0 });
+    root.querySelectorAll('.gsec').forEach(s => io.observe(s));
+  }
+
+  function openGuide(opts = {}) {
+    const fromGame = opts.from === 'game';
+    if (fromGame) pauseG1();
+    openModal(
+      modalHead('💡 분리배출 방법 알기', fromGame ? '하던 게임은 잠시 멈춰 두었어요. 창을 닫으면 그 자리에서 이어서 놀 수 있어요.' : '비우고 · 헹구고 · 라벨 떼고 · 재질별로! 헷갈리는 것은 여기서 확인해요.')
+      + `<div class="guide-wrap" id="guideWrap">${guideHtml(opts.section, fromGame)}</div>`,
+      {
+        wide: true, dismissible: true,
+        onMount(card) { wireGuideNav(card); },
+        onClose() { if (fromGame) resumeG1(); }
+      }
+    );
+  }
+
+  function openGuideScreen() {
+    stopG1(); G2.active = false;
+    const host = $('#guideBody');
+    host.innerHTML = guideHtml();
+    wireGuideNav(host);
+    show('guide');
+  }
+  $('#homeGuide').addEventListener('click', () => { SFX.click(); openGuideScreen(); });
+
   /* ---------------- 난이도 선택 ---------------- */
   let modeGame = 'recycle';
   const MODE_INFO = {
     recycle: {
       emoji: '🗑️', title: '분리배출 대작전',
       desc: '쓰레기를 바르게 나눠 동글마을을 깨끗하게! 스테이지를 깰 때마다 보물 스티커를 받아요.',
-      sprout: '초등·기초 · 3개의 통 · 천천히',
-      explorer: '중등·도전 · 5개의 통 · 빠르게',
-      tip: '새싹 모드는 익숙한 쓰레기로 천천히, 탐험가 모드는 헷갈리는 쓰레기와 빠른 타이머에 도전해요. 하트 3개를 모두 잃으면 그 스테이지를 다시 시작해요.'
+      sprout: '입문·기본 · 통 4개 · 단서 카드 · 문제 8개씩',
+      explorer: '심화·실전 · 통 7개 · 함정 문제 · 문제 11개씩',
+      tip: '새싹 모드는 익숙한 쓰레기 30가지에서 8문제씩, 탐험가 모드는 헷갈리는 쓰레기 45가지에서 11문제씩 나와요. 한 판에 같은 문제는 다시 나오지 않아요. 언제든 💡 분리배출 방법 알기를 열어 힌트를 볼 수 있어요.'
     },
     sdgs: {
       emoji: '🌍', title: 'SDGs 비밀 보물 찾기',
       desc: '위기에 빠진 동글마을 친구들을 도우며 17개의 지구 약속과 보물 보석을 찾아요.',
-      sprout: '초등·기초 · 보기 3개 · 쉽게',
-      explorer: '중등·도전 · 보기 4개 · 생각해요',
-      tip: '정답을 고르면 왜 그런지 설명을 읽어요. 틀려도 다시 고를 수 있으니, 천천히 생각해 보세요.'
+      sprout: '초등 미션 · 짝맞추기+OX · 하트 3개 · 콤보',
+      explorer: '중등 모둠 대결 · 18초 타이머 · 콤보 배수 · 로컬 순위',
+      tip: '초등 모드는 짧은 이야기와 짝맞추기·OX로 몸을 풀고, 중등 모드는 모둠 이름을 넣고 18초 안에 예산·목표 문제를 풀어 점수를 겨뤄요. 아무거나 누르면 하트가 줄고 콤보가 끊겨 최고 보상(황금 배지)을 놓쳐요.'
     }
   };
   function openMode(game) {
@@ -1076,7 +1828,8 @@ const ART = {
     SFX.click();
     const mode = b.dataset.mode;
     if (modeGame === 'recycle') startG1(mode, 0, false);
-    else startG2(mode);
+    else if (mode === 'explorer') openTeamSetup();
+    else startG2('sprout');
   });
 
   /* =========================================================
@@ -1085,14 +1838,14 @@ const ART = {
   const G1 = {
     mode: 'sprout', stageIdx: 0, hearts: 3, score: 0, combo: 0, maxCombo: 0, hints: 3,
     queue: [], i: 0, goal: 8, timeMax: 9, tLeft: 0, raf: 0, last: 0,
-    running: false, locked: false, timers: []
+    running: false, locked: false, paused: false, plan: null, timers: []
   };
   const g1 = {
     hearts: $('#g1Hearts'), score: $('#g1Score'), stageNo: $('#g1StageNo'), stageName: $('#g1StageName'),
     count: $('#g1Count'), bar: $('#g1ProgressBar'), pf: $('#playfield'), item: $('#g1Item'),
     itemWrap: $('#g1ItemWrap'), emoji: $('#g1Item .item-emoji'), name: $('#g1Item .item-name'),
-    combo: $('#g1Combo'), toast: $('#g1Toast'), timer: $('#g1Timer'), bins: $('#g1Bins'),
-    hint: $('#g1Hint'), hintN: $('#g1HintN'), tip: $('#g1StageTip')
+    clue: $('#g1Clue'), combo: $('#g1Combo'), toast: $('#g1Toast'), timer: $('#g1Timer'), bins: $('#g1Bins'),
+    hint: $('#g1Hint'), hintN: $('#g1HintN'), guide: $('#g1Guide'), tip: $('#g1StageTip')
   };
   function later(fn, ms) { const id = setTimeout(fn, ms); G1.timers.push(id); return id; }
   function clearTimers() { G1.timers.forEach(clearTimeout); G1.timers = []; }
@@ -1112,28 +1865,44 @@ const ART = {
     for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
     return r;
   }
-  function buildQueue(pool, n) {
-    const out = [];
-    let bag = [];
-    while (out.length < n) {
-      if (!bag.length) bag = shuffle(pool);
-      const it = bag.pop();
-      if (out.length && out[out.length - 1].emoji === it.emoji && bag.length) {
-        const alt = bag.pop(); out.push(alt); bag.unshift(it);
-      } else out.push(it);
+  /* 최근에 낸 문제는 뒤로 보내고, 안 낸 문제부터 섞어서 꺼낸다 (비복원) */
+  function orderPool(pool) {
+    const seen = db.get('g1.seen', {});
+    const fresh = shuffle(pool.filter(it => !(it.id in seen)));
+    const used = shuffle(pool.filter(it => it.id in seen)).sort((a, b) => (seen[a.id] || 0) - (seen[b.id] || 0));
+    return fresh.concat(used);
+  }
+  function planSession(mode) {
+    const pool = mode === 'sprout' ? ITEMS_EASY : ITEMS_HARD;
+    const per = mode === 'sprout' ? 8 : 11;
+    const total = per * STAGES.length;
+    const order = orderPool(pool).slice(0, total);
+    for (let i = 1; i < order.length; i++) {
+      if (order[i].name === order[i - 1].name) {
+        for (let j = i + 1; j < order.length; j++) {
+          if (order[j].name !== order[i - 1].name) { const t = order[i]; order[i] = order[j]; order[j] = t; break; }
+        }
+      }
     }
-    return out;
+    const seen = db.get('g1.seen', {});
+    let turn = db.get('g1.turn', 0);
+    order.forEach(it => { seen[it.id] = ++turn; });
+    db.set('g1.seen', seen); db.set('g1.turn', turn);
+    return {
+      mode, per,
+      batches: [order.slice(0, per), order.slice(per, per * 2), order.slice(per * 2)]
+    };
   }
 
-  function startG1(mode, stageIdx, keepScore) {
+  function startG1(mode, stageIdx, keepScore, replay) {
     stopG1();
     G1.mode = mode; G1.stageIdx = stageIdx; G1.hearts = 3; G1.combo = 0; G1.maxCombo = 0; G1.hints = 3;
     G1.locked = false;
     if (!keepScore) G1.score = 0;
+    if (!G1.plan || G1.plan.mode !== mode || replay) G1.plan = planSession(mode);
     const st = STAGES[stageIdx];
-    const pool = st.items.filter(it => mode === 'explorer' || (it.tier === 1 && it.bin !== 'food'));
-    G1.goal = mode === 'sprout' ? 8 : 11;
-    G1.queue = buildQueue(pool, G1.goal);
+    G1.goal = G1.plan.per;
+    G1.queue = G1.plan.batches[stageIdx].slice();
     G1.i = 0;
     G1.timeMax = st.time[mode];
     g1.pf.style.setProperty('--bg', `url("${st.bg}")`);
@@ -1146,12 +1915,29 @@ const ART = {
     nextItem();
   }
   function stopG1() {
-    G1.running = false;
+    G1.running = false; G1.paused = false;
     if (G1.raf) cancelAnimationFrame(G1.raf);
     G1.raf = 0; clearTimers();
   }
+  function pauseG1() {
+    if (!G1.running) return;
+    G1.running = false; G1.paused = true;
+    if (G1.raf) cancelAnimationFrame(G1.raf);
+    G1.raf = 0;
+    paintHud();
+  }
+  function resumeG1() {
+    if (!G1.paused) return;
+    G1.paused = false;
+    if (!G1.queue.length || G1.i >= G1.goal) return;
+    G1.last = 0; G1.running = true;
+    g1.timer.style.width = (clamp(G1.tLeft / G1.timeMax, 0, 1) * 100).toFixed(1) + '%';
+    G1.raf = requestAnimationFrame(tickTimer);
+    paintHud();
+  }
   function renderBins() {
-    const keys = G1.mode === 'sprout' ? ['paper', 'plastic', 'can', 'general'] : ['paper', 'plastic', 'can', 'general', 'food'];
+    const keys = G1.mode === 'sprout' ? BIN_ORDER_SPROUT : BIN_ORDER_EXPLORER;
+    g1.bins.classList.toggle('cols-7', keys.length > 4);
     g1.bins.style.setProperty('--n', String(keys.length));
     g1.bins.innerHTML = keys.map(k => {
       const b = BINS[k];
@@ -1170,6 +1956,7 @@ const ART = {
     g1.bar.style.width = (G1.i / G1.goal * 100).toFixed(1) + '%';
     g1.hintN.textContent = String(G1.hints);
     g1.hint.disabled = G1.hints <= 0 || !G1.running;
+    if (g1.guide) g1.guide.disabled = !G1.running;
     g1.combo.hidden = G1.combo < 2;
     if (G1.combo >= 2) g1.combo.innerHTML = `🔥 콤보 <b>${G1.combo}</b>`;
   }
@@ -1180,10 +1967,13 @@ const ART = {
     const it = G1.queue[G1.i];
     g1.emoji.textContent = it.emoji;
     g1.name.textContent = it.name;
+    const clueText = G1.mode === 'sprout' ? (it.clue || '') : '';
+    g1.clue.textContent = clueText;
+    g1.clue.hidden = !clueText;
     g1.item.classList.remove('out', 'wrong');
     void g1.item.offsetWidth;
     g1.item.style.animation = 'none'; void g1.item.offsetWidth; g1.item.style.animation = '';
-    G1.tLeft = G1.timeMax; G1.last = 0; G1.running = true; G1.locked = false;
+    G1.tLeft = G1.timeMax; G1.last = 0; G1.running = true; G1.paused = false; G1.locked = false;
     g1.timer.style.width = '100%'; g1.timer.classList.remove('warn');
     g1.toast.hidden = true;
     g1.hint.disabled = G1.hints <= 0;
@@ -1243,12 +2033,15 @@ const ART = {
       flash('flash-ok');
       const r = btn.getBoundingClientRect();
       sparkAt(r.left + r.width / 2 - 10, r.top - 18, `+${gain}`);
-      g1.toast.hidden = true;
+      const wait = G1.mode === 'explorer' ? 1700 : 1100;
+      toast(G1.mode === 'explorer'
+        ? `✅ <b>${it.name}</b> → <b>${BINS[it.bin].label}</b><br>${it.why}`
+        : `✅ <b>${it.name}</b> → <b>${BINS[it.bin].label}</b>`, wait - 150);
       later(() => {
         btn.classList.remove('correct');
         G1.i++; paintHud();
         nextItem();
-      }, 430);
+      }, wait);
     } else {
       G1.hearts -= 1; G1.combo = 0;
       SFX.wrong();
@@ -1256,7 +2049,7 @@ const ART = {
       g1.item.classList.add('wrong');
       if (rightBtn) rightBtn.classList.add('correct');
       flash('flash-no');
-      toast(`<b>${it.name}</b>${josaEun(it.name)} <b>${BINS[it.bin].label}</b>! ${it.tip}`, 2600);
+      toast(`<b>${it.name}</b>${josaEun(it.name)} <b>${BINS[it.bin].label}</b>! ${G1.mode === 'explorer' ? it.why : it.tip}`, 2800);
       paintHud();
       later(() => {
         btn.classList.remove('wrong');
@@ -1265,7 +2058,7 @@ const ART = {
         if (G1.hearts <= 0) { stageFail(); return; }
         G1.i++; paintHud();
         nextItem();
-      }, 1400);
+      }, G1.mode === 'explorer' ? 1800 : 1450);
     }
   }
 
@@ -1280,7 +2073,7 @@ const ART = {
     const rightBtn = g1.bins.querySelector(`[data-bin="${it.bin}"]`);
     if (rightBtn) rightBtn.classList.add('correct');
     flash('flash-no');
-    toast(`시간 초과! <b>${it.name}</b>${josaEun(it.name)} <b>${BINS[it.bin].label}</b>. ${it.tip}`, 2600);
+    toast(`시간 초과! <b>${it.name}</b>${josaEun(it.name)} <b>${BINS[it.bin].label}</b>. ${G1.mode === 'explorer' ? it.why : it.tip}`, 2800);
     paintHud();
     later(() => {
       if (rightBtn) rightBtn.classList.remove('correct');
@@ -1299,6 +2092,14 @@ const ART = {
     highlightBin(it.bin);
     toast(`🔍 힌트: ${it.tip}`, 3200);
     paintHud();
+  });
+
+  /* 게임 중 언제든 여는 분리배출 도감 — 지금 문제와 같은 갈래가 먼저 보여요 */
+  g1.guide.addEventListener('click', () => {
+    if (!G1.running) return;
+    SFX.click();
+    const it = G1.queue[G1.i];
+    openGuide({ from: 'game', section: it ? BIN_TO_SECTION[it.bin] : 'paper' });
   });
 
   function stageClear() {
@@ -1361,7 +2162,7 @@ const ART = {
       dismissible: false,
       onMount(card) {
         card.querySelector('#g1Home').addEventListener('click', () => { SFX.click(); closeModal(); goHome(); });
-        card.querySelector('#g1Retry').addEventListener('click', () => { SFX.click(); closeModal(); startG1(G1.mode, G1.stageIdx, true); });
+        card.querySelector('#g1Retry').addEventListener('click', () => { SFX.click(); closeModal(); startG1(G1.mode, G1.stageIdx, true, true); });
       }
     });
   }
@@ -1403,26 +2204,86 @@ const ART = {
   /* =========================================================
      게임 2 — SDGs 비밀 보물 찾기
      ========================================================= */
-  const G2 = { mode: 'sprout', idx: 0, qIdx: 0, qs: [], score: 0, firstTry: true, firstTryCount: 0, busy: false, active: false };
+  /* =========================================================
+     게임 2 — SDGs 비밀 보물 찾기
+     초등: 짧은 이야기 + 짝맞추기 · OX · 상황 선택 (하트 3 · 콤보)
+     중등: 모둠 대결 + 18초 타이머 + 콤보 배수 + 예산/목표 라운드
+     ========================================================= */
+  const ROUND_LABEL = { match:'짝맞추기', ox:'OX 퀴즈', choice:'상황 선택', urgency:'긴급 구조', tradeoff:'예산 선택', sdg:'목표 연결' };
+  const G2 = {
+    mode: 'sprout', idx: 0, rIdx: 0, rounds: [], score: 0, combo: 0, maxCombo: 0, hearts: 3,
+    hits: 0, total: 0, busy: false, active: false, tLeft: 0, timeMax: 18, raf: 0, last: 0,
+    teams: [], turn: 0, match: null, timers: []
+  };
   const g2 = {
     map: $('#g2Map'), no: $('#g2No'), stageName: $('#g2StageName'), title: $('#g2Title'),
     kicker: $('#g2Kicker'), chips: $('#g2Chips'), story: $('#g2Story'), art: $('.chapter-art'), badge: $('#g2Badge'),
-    gem: $('#g2GemCount'), score: $('#g2Score'), qnum: $('#g2QNum'), qfriend: $('#g2QFriend'),
-    qtext: $('#g2QText'), choices: $('#g2Choices'), fb: $('#g2Feedback'), next: $('#g2Next')
+    gem: $('#g2GemCount'), score: $('#g2Score'), qnum: $('#g2QNum'), qfriend: $('#g2QFriend'), rtag: $('#g2RoundTag'),
+    qtext: $('#g2QText'), body: $('#g2Body'), fb: $('#g2Feedback'), next: $('#g2Next'),
+    hearts: $('#g2Hearts'), combo: $('#g2Combo'), timerWrap: $('#g2TimerWrap'), timer: $('#g2Timer'),
+    teams: $('#g2Teams'), quiz: $('#g2Quiz')
   };
+  const comboMult = () => (G2.combo >= 4 ? 3 : G2.combo >= 2 ? 2 : 1);
+  const curTeam = () => (G2.mode === 'explorer' && G2.teams.length ? G2.teams[G2.turn] : null);
+  function g2Later(fn, ms) { const id = setTimeout(fn, ms); G2.timers.push(id); return id; }
+  function g2ClearTimers() { G2.timers.forEach(clearTimeout); G2.timers = []; }
 
-  function startG2(mode) {
-    G2.mode = mode; G2.active = true; G2.score = 0; G2.firstTryCount = 0;
+  function loadTeam(i) {
+    const t = G2.teams[i]; if (!t) return;
+    G2.hearts = t.hearts; G2.score = t.score; G2.combo = t.combo;
+    G2.maxCombo = t.maxCombo; G2.hits = t.hit; G2.total = t.total;
+  }
+  function syncTeam() {
+    const t = curTeam(); if (!t) return;
+    t.hearts = G2.hearts; t.score = G2.score; t.combo = G2.combo;
+    t.maxCombo = Math.max(t.maxCombo, G2.maxCombo);
+    t.hit = G2.hits; t.total = G2.total;
+  }
+  function nextTurn() {
+    if (G2.mode !== 'explorer' || !G2.teams.length) return;
+    const n = G2.teams.length;
+    for (let k = 1; k <= n; k++) {
+      const i = (G2.turn + k) % n;
+      if (!G2.teams[i].out) { G2.turn = i; break; }
+    }
+    loadTeam(G2.turn);
+  }
+
+  function startG2(mode, teams, fromIdx) {
+    stopTimer(); g2ClearTimers();
+    G2.mode = mode; G2.active = true; G2.score = 0; G2.combo = 0; G2.maxCombo = 0;
+    G2.hearts = 3; G2.hits = 0; G2.total = 0; G2.turn = 0;
+    G2.teams = (mode === 'explorer' && teams && teams.length) ? teams.map(t => ({
+      name: t.name, score: 0, hearts: 3, combo: 0, maxCombo: 0, hit: 0, total: 0, out: false
+    })) : [];
+    if (mode === 'explorer') loadTeam(0);
     const firstUndone = CHAPTERS.findIndex(c => !state.g2.done.includes(c.id));
-    G2.idx = firstUndone === -1 ? 0 : firstUndone;
+    G2.idx = (mode === 'explorer') ? 0 : (fromIdx != null ? fromIdx : (firstUndone === -1 ? 0 : firstUndone));
     show('sdgs');
     renderChapter();
   }
+
   function paintG2Hud() {
-    g2.no.textContent = String(CHAPTERS[G2.idx].no);
-    g2.stageName.textContent = CHAPTERS[G2.idx].title;
+    const ch = CHAPTERS[G2.idx];
+    g2.no.textContent = String(ch.no);
+    g2.stageName.textContent = ch.title;
     g2.score.textContent = String(G2.score);
     g2.gem.textContent = `💎 ${state.g2.done.length}`;
+    let h = '';
+    for (let i = 0; i < 3; i++) h += `<span class="h ${i < G2.hearts ? '' : 'gone'}">${i < G2.hearts ? '♥' : '♡'}</span>`;
+    g2.hearts.innerHTML = h;
+    g2.hearts.setAttribute('aria-label', `하트 ${G2.hearts}개`);
+    const mult = comboMult();
+    g2.combo.hidden = G2.combo < 2;
+    if (G2.combo >= 2) g2.combo.textContent = `🔥 x${mult}`;
+  }
+  function paintTeams() {
+    if (G2.mode !== 'explorer' || !G2.teams.length) { g2.teams.hidden = true; return; }
+    g2.teams.hidden = false;
+    g2.teams.innerHTML = G2.teams.map((t, i) =>
+      `<span class="team-chip ${i === G2.turn ? 'now' : ''} ${t.out ? 'out' : ''}">
+        <b>${escapeHtml(t.name)}</b><span>${t.score}점</span><i>${'♥'.repeat(Math.max(0, t.hearts))}</i>
+      </span>`).join('');
   }
   function renderMap() {
     g2.map.innerHTML = CHAPTERS.map((c, i) => {
@@ -1433,8 +2294,8 @@ const ART = {
   }
   function renderChapter() {
     const ch = CHAPTERS[G2.idx];
-    G2.qs = ch[G2.mode === 'sprout' ? 'easy' : 'hard'];
-    G2.qIdx = 0; G2.firstTry = true; G2.busy = false;
+    G2.rounds = ch[G2.mode === 'sprout' ? 'easy' : 'hard'];
+    G2.rIdx = 0; G2.busy = false;
     g2.kicker.textContent = `CHAPTER ${ch.no} · ${ch.friend}`;
     g2.title.textContent = ch.title;
     g2.chips.innerHTML = ch.goals.map(n => {
@@ -1445,60 +2306,234 @@ const ART = {
     g2.art.src = G2.idx === CHAPTERS.length - 1 ? ART.guardian : ART.treasure;
     g2.art.alt = G2.idx === CHAPTERS.length - 1 ? '동글 친구들이 지구를 안고 있어요' : '새싹이가 돋보기로 보석을 찾고 있어요';
     g2.badge.textContent = ch.friendEmoji;
-    paintG2Hud(); renderMap();
-    renderQuestion();
+    paintG2Hud(); renderMap(); paintTeams();
+    renderRound();
   }
-  function renderQuestion() {
+
+  function renderRound() {
     const ch = CHAPTERS[G2.idx];
-    const q = G2.qs[G2.qIdx];
+    const r = G2.rounds[G2.rIdx];
     G2.busy = false;
-    g2.qnum.textContent = `Q${G2.qIdx + 1} / ${G2.qs.length}`;
-    g2.qfriend.textContent = `${ch.friend}의 질문`;
-    g2.qtext.textContent = q.q;
+    g2.qnum.textContent = `Q${G2.rIdx + 1} / ${G2.rounds.length}`;
+    g2.rtag.textContent = ROUND_LABEL[r.type] || '미션';
+    const t = curTeam();
+    g2.qfriend.textContent = t ? `🔥 ${t.name} 차례` : `${ch.friend}의 미션`;
+    g2.qtext.textContent = r.type === 'match' ? (r.prompt || '목표 카드와 실천 카드를 짝지어요') : r.q;
     g2.fb.hidden = true; g2.fb.className = 'feedback'; g2.fb.innerHTML = '';
     g2.next.hidden = true;
-    const order = shuffle(q.choices.map((text, i) => ({ text, i })));
-    G2.correct = order.findIndex(o => o.i === q.answer);
-    const letters = ['A', 'B', 'C', 'D'];
-    g2.choices.innerHTML = order.map((o, i) =>
-      `<button class="choice" data-i="${i}"><span class="c-badge">${letters[i]}</span><span>${o.text}</span></button>`
-    ).join('');
-    g2.choices.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => answerG2(Number(b.dataset.i), b)));
-  }
-  function answerG2(i, btn) {
-    if (G2.busy) return;
-    const q = G2.qs[G2.qIdx];
-    if (i === G2.correct) {
-      G2.busy = true;
-      btn.classList.add('correct');
-      SFX.correct();
-      const gain = G2.firstTry ? 15 : 8;
-      G2.score += gain;
-      if (G2.firstTry) G2.firstTryCount += 1;
-      g2.choices.querySelectorAll('.choice').forEach(b => { b.disabled = true; });
-      g2.fb.className = 'feedback ok';
-      g2.fb.innerHTML = `<b>딩동댕! 정답이에요 🌟</b>${q.explain}`;
-      g2.fb.hidden = false;
-      g2.next.hidden = false;
-      g2.next.textContent = G2.qIdx + 1 < G2.qs.length ? '다음 질문 ›' : '챕터 완료! ›';
-      paintG2Hud();
+    g2.quiz.classList.remove('flash-ok', 'flash-no');
+
+    if (r.type === 'match') {
+      renderMatch(r);
+    } else if (r.type === 'ox') {
+      g2.body.innerHTML = `<div class="ox-row">
+        <button class="ox-btn ox-o" data-ox="1"><span>⭕</span><b>맞아요</b></button>
+        <button class="ox-btn ox-x" data-ox="0"><span>❌</span><b>아니에요</b></button>
+      </div>`;
     } else {
-      SFX.wrong();
-      G2.firstTry = false;
+      const opts = r.options || r.crises || [];
+      const budget = (r.type === 'urgency' || r.type === 'tradeoff')
+        ? `<p class="budget-line">🪙 남은 코인 <b>${r.budget}</b>개 — 전부 해결할 순 없어요</p>` : '';
+      g2.body.innerHTML = budget + `<div class="choices">${opts.map((o, i) => {
+        const text = typeof o === 'string' ? o : o.t;
+        const cost = (typeof o === 'object' && o.cost) ? `<span class="c-cost">🪙${o.cost}</span>` : '';
+        return `<button class="choice" data-i="${i}"><span class="c-badge">${'ABCD'[i]}</span><span class="c-text">${text}</span>${cost}</button>`;
+      }).join('')}</div>`;
+    }
+    startTimer();
+    paintG2Hud();
+  }
+
+  function renderMatch(r) {
+    const pairs = r.pairs;
+    const left = shuffle(pairs.map((_, i) => i));
+    const right = shuffle(pairs.map((_, i) => i));
+    G2.match = { pairs, sel: null, done: 0 };
+    g2.body.innerHTML = `
+      <div class="match-wrap">
+        <div class="mcol">
+          <p class="mcol-label">🌍 목표 카드</p>
+          ${left.map(i => {
+            const parts = pairs[i].g.split(' ');
+            return `<button class="mcard goal" data-side="l" data-o="${i}">
+              <span class="mcard-emoji">${parts[0]}</span><span class="mcard-txt">${parts.slice(1).join(' ')}</span></button>`;
+          }).join('')}
+        </div>
+        <div class="mcol">
+          <p class="mcol-label">🙋 실천 카드</p>
+          ${right.map(i => `<button class="mcard act" data-side="r" data-o="${i}">
+            <span class="mcard-emoji">✋</span><span class="mcard-txt">${pairs[i].a}</span></button>`).join('')}
+        </div>
+      </div>
+      <p class="match-tip">왼쪽 목표를 하나 고르고, 이어지는 실천을 눌러요</p>`;
+  }
+
+  /* ---- 타이머 (중등 모둠 대결) ---- */
+  function stopTimer() { if (G2.raf) cancelAnimationFrame(G2.raf); G2.raf = 0; }
+  function startTimer() {
+    stopTimer();
+    if (G2.mode !== 'explorer') { g2.timerWrap.hidden = true; return; }
+    g2.timerWrap.hidden = false;
+    G2.tLeft = G2.timeMax; G2.last = 0;
+    g2.timer.style.width = '100%';
+    g2.timer.classList.remove('warn');
+    G2.raf = requestAnimationFrame(tickG2);
+  }
+  function tickG2(ts) {
+    if (G2.mode !== 'explorer') return;
+    if (!G2.last) G2.last = ts;
+    const dt = (ts - G2.last) / 1000; G2.last = ts;
+    G2.tLeft -= dt;
+    const pct = clamp(G2.tLeft / G2.timeMax, 0, 1);
+    g2.timer.style.width = (pct * 100).toFixed(1) + '%';
+    g2.timer.classList.toggle('warn', pct < 0.3);
+    if (G2.tLeft <= 0) { timeUp(); return; }
+    G2.raf = requestAnimationFrame(tickG2);
+  }
+  function timeUp() {
+    stopTimer();
+    if (G2.busy) return;
+    g2.body.querySelectorAll('button').forEach(b => b.disabled = true);
+    const r = G2.rounds[G2.rIdx];
+    markAnswer(r);
+    wrongAnswer(r.why, true);
+  }
+
+  function markAnswer(r) {
+    g2.body.querySelectorAll('button').forEach(b => {
+      if (r.type === 'ox') { if ((b.dataset.ox === '1') === !!r.answer) b.classList.add('correct'); }
+      else if (b.dataset.i != null && Number(b.dataset.i) === r.answer) b.classList.add('correct');
+    });
+  }
+
+  function roundDone() {
+    if (G2.hearts <= 0) return;
+    g2.next.hidden = false;
+    g2.next.textContent = (G2.rIdx + 1 < G2.rounds.length) ? '다음 미션 ›' : '챕터 완료! ›';
+  }
+  function rightAnswer(why, base) {
+    G2.busy = true;
+    G2.combo += 1; G2.maxCombo = Math.max(G2.maxCombo, G2.combo);
+    G2.hits += 1; G2.total += 1;
+    const mult = comboMult();
+    const gain = base * mult;
+    G2.score += gain;
+    syncTeam();
+    if (G2.combo >= 2) SFX.combo(); else SFX.correct();
+    g2.quiz.classList.add('flash-ok');
+    g2.fb.className = 'feedback ok';
+    g2.fb.innerHTML = `<b>정답! +${gain}점${mult > 1 ? ` · 콤보 x${mult}` : ''}</b>${why || ''}`;
+    g2.fb.hidden = false;
+    paintG2Hud(); paintTeams();
+    roundDone();
+  }
+  function wrongAnswer(why, timed) {
+    G2.busy = true;
+    G2.combo = 0;
+    G2.hearts -= 1;
+    G2.total += 1;
+    syncTeam();
+    SFX.wrong();
+    g2.quiz.classList.add('flash-no');
+    g2.fb.className = 'feedback no';
+    g2.fb.innerHTML = `<b>${timed ? '시간이 다 됐어요!' : '아쉬워요!'}</b>${why || ''}`;
+    g2.fb.hidden = false;
+    paintG2Hud(); paintTeams();
+    if (G2.hearts <= 0) { g2Later(failG2, 1100); return; }
+    roundDone();
+  }
+
+  function answerQuick(val, btn) {
+    if (G2.busy) return;
+    const r = G2.rounds[G2.rIdx];
+    stopTimer();
+    const ok = (r.type === 'ox') ? ((val === 1) === !!r.answer) : (val === r.answer);
+    g2.body.querySelectorAll('button').forEach(b => b.disabled = true);
+    if (ok) {
+      btn.classList.add('correct');
+      rightAnswer(r.why, r.type === 'ox' ? 12 : 15);
+    } else {
       btn.classList.add('wrong');
-      btn.disabled = true;
-      g2.fb.className = 'feedback no';
-      g2.fb.innerHTML = `<b>아쉬워요, 다시 골라 볼까요? 🔍</b>친구의 이야기를 떠올리며 다른 답을 눌러 보세요.`;
-      g2.fb.hidden = false;
+      markAnswer(r);
+      wrongAnswer(r.why, false);
     }
   }
-  g2.next.addEventListener('click', () => {
-    SFX.click();
-    if (G2.qIdx + 1 < G2.qs.length) { G2.qIdx += 1; G2.firstTry = true; renderQuestion(); }
-    else chapterComplete();
+
+  function handleMatch(btn) {
+    if (G2.busy || !G2.match) return;
+    if (btn.classList.contains('done')) return;
+    const side = btn.dataset.side, o = Number(btn.dataset.o);
+    const M = G2.match;
+    if (side === 'l') {
+      g2.body.querySelectorAll('.mcard.sel').forEach(b => b.classList.remove('sel'));
+      btn.classList.add('sel');
+      M.sel = o; SFX.click();
+      return;
+    }
+    if (M.sel == null) {
+      SFX.pop();
+      g2.fb.className = 'feedback no';
+      g2.fb.innerHTML = '<b>먼저 왼쪽 목표를 골라요!</b>목표를 누르고 실천을 눌러 주세요.';
+      g2.fb.hidden = false;
+      return;
+    }
+    if (M.sel === o) {
+      const l = g2.body.querySelector(`.mcard[data-side="l"][data-o="${o}"]`);
+      if (l) { l.classList.add('done'); l.classList.remove('sel'); }
+      btn.classList.add('done');
+      M.sel = null; M.done += 1;
+      SFX.correct();
+      G2.combo += 1; G2.maxCombo = Math.max(G2.maxCombo, G2.combo); G2.hits += 1; G2.total += 1;
+      const mult = comboMult();
+      G2.score += 8 * mult;
+      syncTeam();
+      g2.fb.className = 'feedback ok';
+      g2.fb.innerHTML = `<b>짝이 맞았어요! +${8 * mult}점</b>${M.done === M.pairs.length ? '네 짝을 모두 찾았어요 🎉' : ''}`;
+      g2.fb.hidden = false;
+      paintG2Hud(); paintTeams();
+      if (M.done === M.pairs.length) {
+        G2.score += 15; syncTeam();
+        G2.busy = true;
+        paintG2Hud();
+        g2Later(roundDone, 600);
+      }
+    } else {
+      G2.total += 1; G2.combo = 0; G2.hearts -= 1;
+      syncTeam();
+      SFX.wrong();
+      btn.classList.add('wrong');
+      g2Later(() => btn.classList.remove('wrong'), 750);
+      g2.fb.className = 'feedback no';
+      g2.fb.innerHTML = '<b>아쉬워요! 하트 하나를 잃었어요.</b>그 실천은 다른 목표와 이어져요. 다시 짝을 찾아볼까요?';
+      g2.fb.hidden = false;
+      paintG2Hud(); paintTeams();
+      if (G2.hearts <= 0) { G2.busy = true; g2Later(failG2, 1000); }
+    }
+  }
+
+  g2.body.addEventListener('click', e => {
+    const ox = e.target.closest('[data-ox]');
+    if (ox) { answerQuick(Number(ox.dataset.ox), ox); return; }
+    const ch = e.target.closest('.choice[data-i]');
+    if (ch) { answerQuick(Number(ch.dataset.i), ch); return; }
+    const mc = e.target.closest('.mcard[data-side]');
+    if (mc) { handleMatch(mc); return; }
   });
 
+  g2.next.addEventListener('click', () => { SFX.click(); advanceRound(); });
+
+  function advanceRound() {
+    if (G2.rIdx + 1 < G2.rounds.length) {
+      G2.rIdx += 1;
+      if (G2.mode === 'explorer') nextTurn();
+      renderRound();
+    } else {
+      chapterComplete();
+    }
+  }
+
   function chapterComplete() {
+    stopTimer(); g2ClearTimers();
     const ch = CHAPTERS[G2.idx];
     const isNew = !state.g2.stickers.includes(ch.id);
     if (isNew) { state.g2.stickers.push(ch.id); state.g2.done.push(ch.id); }
@@ -1506,6 +2541,7 @@ const ART = {
     saveG2(); updateHome();
     confetti(46); SFX.chest();
     const last = G2.idx === CHAPTERS.length - 1;
+    const mid = G2.mode === 'explorer';
     openModal(`
       <div class="m-center">
         <span class="result-emoji">${ch.gem.emoji}</span>
@@ -1517,16 +2553,159 @@ const ART = {
         <span><b>도감 스티커 · ${ch.sticker.name}</b><small>${ch.sticker.fact}</small></span>
       </div>
       <div class="m-actions">
-        <button class="ghost" id="g2Box">보물함</button>
-        <button class="primary" id="g2NextCh">${last ? '🌍 지구수호대 카드 받기' : '다음 챕터 ›'}</button>
+        <button class="ghost" id="g2Quit">그만하기</button>
+        <button class="primary" id="g2NextCh">${mid ? (last ? '🏁 모둠 결과 보기' : '다음 챕터 ›') : (last ? '🌍 지구수호대 카드 받기' : '다음 챕터 ›')}</button>
       </div>`, {
       dismissible: false,
       onMount(card) {
-        card.querySelector('#g2Box').addEventListener('click', () => { SFX.click(); closeModal(); openBox('sdgs'); });
+        card.querySelector('#g2Quit').addEventListener('click', () => { SFX.click(); closeModal(); goHome(); });
         card.querySelector('#g2NextCh').addEventListener('click', () => {
           SFX.click(); closeModal();
-          if (last) openCard('sdgs');
-          else { G2.idx += 1; renderChapter(); }
+          if (last) {
+            if (mid) endGame();
+            else { G2.active = false; openCard('sdgs'); }
+          } else {
+            G2.idx += 1;
+            renderChapter();
+          }
+        });
+      }
+    });
+  }
+
+  function failG2() {
+    stopTimer(); g2ClearTimers();
+    const t = curTeam();
+    if (t) {
+      t.out = true; syncTeam(); paintTeams();
+      const alive = G2.teams.filter(x => !x.out);
+      const allOut = alive.length === 0;
+      openModal(`
+        <div class="m-center">
+          <img class="m-art result" src="${ART.fail}" alt="동글이가 미안한 표정으로 서 있어요" style="margin-bottom:6px">
+          <h2 id="modalTitle" style="font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:23px;margin:4px 0 2px">${escapeHtml(t.name)} 탈락!</h2>
+          <p class="m-sub" style="margin:0">하트 3개를 모두 잃었어요. 남은 모둠이 이어서 겨뤄요.</p>
+        </div>
+        <div class="m-actions">
+          <button class="ghost" id="g2fHome">그만하기</button>
+          <button class="primary" id="g2fNext">${allOut ? '🏁 결과 보기' : '다음 모둠 ›'}</button>
+        </div>`, {
+        dismissible: false,
+        onMount(card) {
+          card.querySelector('#g2fHome').addEventListener('click', () => { SFX.click(); closeModal(); endGame(); });
+          card.querySelector('#g2fNext').addEventListener('click', () => {
+            SFX.click(); closeModal();
+            if (allOut) { endGame(); return; }
+            if (G2.rIdx + 1 < G2.rounds.length) { G2.rIdx += 1; nextTurn(); renderRound(); }
+            else chapterComplete();
+          });
+        }
+      });
+      return;
+    }
+    openModal(`
+      <div class="m-center">
+        <img class="m-art result" src="${ART.fail}" alt="동글이가 미안한 표정으로 서 있어요" style="margin-bottom:6px">
+        <h2 id="modalTitle" style="font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:24px;margin:6px 0 2px">하트를 다 잃었어요</h2>
+        <p class="m-sub" style="margin:0 0 4px">${CHAPTERS[G2.idx].title}에서 다시 힘을 내 볼까요?<br>틀린 이유를 읽으면 다음엔 척척!</p>
+      </div>
+      <div class="m-actions">
+        <button class="ghost" id="g2Home">마을로</button>
+        <button class="primary" id="g2Retry">다시 도전 ›</button>
+      </div>`, {
+      dismissible: false,
+      onMount(card) {
+        card.querySelector('#g2Home').addEventListener('click', () => { SFX.click(); closeModal(); goHome(); });
+        card.querySelector('#g2Retry').addEventListener('click', () => { SFX.click(); closeModal(); startG2('sprout', null, G2.idx); });
+      }
+    });
+  }
+
+  function endGame() {
+    stopTimer(); g2ClearTimers();
+    G2.active = false;
+    const sorted = G2.teams.slice().sort((a, b) => b.score - a.score || b.hit - a.hit);
+    const top = sorted[0] || { name: '-', score: 0, hit: 0, total: 0 };
+    const acc = top.total ? Math.round(top.hit / top.total * 100) : 0;
+    const gold = acc >= 70;
+    const d = new Date();
+    const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+    const board = (state.g2.board || []).slice(0, 2);
+    board.unshift({ date: dateStr, teams: sorted.map(t => ({ name: t.name, score: t.score })) });
+    state.g2.board = board;
+    saveG2();
+    const medal = ['🥇', '🥈', '🥉', '🎖️'];
+    confetti(60); SFX.chest();
+    openModal(`
+      <div class="m-center">
+        <span class="result-emoji">🏁</span>
+        <h2 id="modalTitle" style="font-family:Jua,Pretendard,sans-serif;font-weight:400;font-size:25px;margin:2px 0 2px">모둠 대결 결과</h2>
+        <p class="m-sub" style="margin:0 0 4px">${sorted.length}모둠 · 14라운드 · 하트 3개</p>
+      </div>
+      <div class="rank-list">
+        ${sorted.map((t, i) => `<div class="rank-row ${i === 0 ? 'top' : ''}">
+          <span class="rk-medal">${medal[i] || '·'}</span>
+          <span class="rk-name">${escapeHtml(t.name)}</span>
+          <span class="rk-score">${t.score}점</span>
+          <span class="rk-acc">정답 ${t.hit}/${t.total}</span>
+        </div>`).join('')}
+      </div>
+      <div class="reward-box new">
+        <span class="rb-icon">${gold ? '🥇' : '🎖️'}</span>
+        <span><b>${gold ? '황금 배지' : '수료 배지'} · ${escapeHtml(top.name)}</b>
+          <small>${gold ? `정답률 ${acc}% — 최고 보상을 받았어요!` : `정답률 ${acc}% — 70%를 넘으면 황금 배지!`}</small></span>
+      </div>
+      ${state.g2.board.length > 1 ? `<p class="section-label">지난 대결 기록</p>
+        <div class="board-list">${state.g2.board.slice(1).map(b => `<div class="board-row">
+          <span>${b.date}</span><b>${escapeHtml(b.teams[0].name)}</b><span>${b.teams[0].score}점</span></div>`).join('')}</div>` : ''}
+      <div class="m-actions">
+        <button class="ghost" id="g2HomeBtn">메인으로</button>
+        <button class="primary" id="g2Rematch">다시 대결 ›</button>
+      </div>`, {
+      dismissible: false,
+      onMount(card) {
+        card.querySelector('#g2HomeBtn').addEventListener('click', () => { SFX.click(); closeModal(); goHome(); });
+        card.querySelector('#g2Rematch').addEventListener('click', () => { SFX.click(); closeModal(); openTeamSetup(); });
+      }
+    });
+  }
+
+  function openTeamSetup() {
+    openModal(`
+      ${modalHead('🔥 모둠 대결 준비', '모둠 이름을 적고 인원을 골라요. 한 라운드 18초, 콤보를 쌓으면 점수가 2배·3배!')}
+      <div class="team-count" id="teamCount">
+        ${[1, 2, 3, 4].map(n => `<button data-n="${n}" class="${n === 2 ? 'on' : ''}">${n}모둠</button>`).join('')}
+      </div>
+      <div class="team-inputs" id="teamInputs"></div>
+      <p class="card-hint">이름은 이 기기에만 저장되고, 결과는 로컬 기록으로 남아요.</p>
+      <div class="m-actions">
+        <button class="ghost" data-close>취소</button>
+        <button class="primary" id="teamGo">대결 시작 ›</button>
+      </div>`, {
+      dismissible: true,
+      onMount(card) {
+        let n = 2;
+        const names = ['1모둠', '2모둠', '3모둠', '4모둠'];
+        const paint = () => {
+          card.querySelector('#teamInputs').innerHTML = Array.from({ length: n }, (_, i) =>
+            `<label class="team-input"><span>${i + 1}</span>
+              <input maxlength="8" value="${escapeHtml(names[i])}" aria-label="${i + 1}번 모둠 이름" placeholder="${i + 1}모둠"></label>`).join('');
+          card.querySelectorAll('#teamCount button').forEach(b => b.classList.toggle('on', Number(b.dataset.n) === n));
+          card.querySelectorAll('.team-input input').forEach((inp, i) => {
+            inp.addEventListener('input', () => { names[i] = inp.value; });
+          });
+        };
+        card.querySelector('#teamCount').addEventListener('click', e => {
+          const b = e.target.closest('button[data-n]'); if (!b) return;
+          SFX.click();
+          card.querySelectorAll('.team-input input').forEach((inp, i) => { names[i] = inp.value; });
+          n = Number(b.dataset.n); paint();
+        });
+        paint();
+        card.querySelector('#teamGo').addEventListener('click', () => {
+          const inputs = Array.from(card.querySelectorAll('.team-input input'));
+          const teams = inputs.map((inp, i) => ({ name: (inp.value.trim() || `${i + 1}모둠`).slice(0, 8) }));
+          SFX.click(); closeModal(); startG2('explorer', teams);
         });
       }
     });
@@ -1721,10 +2900,12 @@ const ART = {
       ];
     } else {
       const doneCount = state.g2.done.length;
+      const hs = G2.hits || (state.cards.sdgs && state.cards.sdgs.firstTry) || 0;
+      const qt = G2.total || (state.cards.sdgs && state.cards.sdgs.qTotal) || 0;
       stats = [
         ['만난 약속', `${CHAPTERS.filter(c => state.g2.done.includes(c.id)).reduce((s, c) => s + c.goals.length, 0)} / 17`],
         ['찾은 보석', `${doneCount} / 7`],
-        ['첫 도전 정답', `${G2.firstTryCount || (state.cards.sdgs && state.cards.sdgs.firstTry) || 0}문제`]
+        ['정답', qt ? `${hs} / ${qt}` : `${hs}문제`]
       ];
     }
     const sw = 274, sh = 108, gap = 22, sx0 = (W - (sw * 3 + gap * 2)) / 2, sy0 = 972;
@@ -1779,7 +2960,8 @@ const ART = {
     const meta = state.cards[kind];
     const keep = !!opts.keep;
     if (keep && meta) {
-      G2.firstTryCount = meta.firstTry || 0;
+      G2.hits = meta.firstTry || 0;
+      G2.total = meta.qTotal || 0;
       if (meta.score) G2.score = meta.score;
     }
     const isRecycle = kind === 'recycle';
@@ -1814,7 +2996,8 @@ const ART = {
                 date: `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`,
                 score: isRecycle ? (state.g1.best.score || 0) : (G2.score || state.g2.best.score || 0),
                 maxCombo: isRecycle ? (state.g1.best.maxCombo || 0) : 0,
-                firstTry: isRecycle ? 0 : G2.firstTryCount
+                firstTry: isRecycle ? 0 : G2.hits,
+                qTotal: isRecycle ? 0 : G2.total
               };
               saveCards();
             }
@@ -1973,7 +3156,7 @@ const ART = {
         reset.replaceChildren(box);
         box.querySelector('#rsCancel').addEventListener('click', () => { SFX.click(); renderBoxBody(host); });
         box.querySelector('#rsOk').addEventListener('click', () => {
-          ['g1', 'g2', 'cards', 'name'].forEach(k => db.del(k));
+          ['g1', 'g2', 'cards', 'name', 'seen', 'turn'].forEach(k => db.del(k));
           state.g1 = { stickers: [], stars: {}, best: { score: 0, maxCombo: 0 } };
           state.g2 = { done: [], stickers: [], best: { score: 0 } };
           state.cards = {}; state.name = '';
